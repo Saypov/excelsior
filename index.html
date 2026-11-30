@@ -751,7 +751,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
         <div class="grid2" style="margin-top:8px"><button class="btn" style="margin:0;background:var(--hot);border-color:var(--hot)" data-act="do-import">Replace</button><button class="ghost" data-act="cancel-import">Cancel</button></div>
       </div>
     </div>
-    <p class="small muted" style="margin:16px 0">Excelsior · v5.13.4 · Sarò il migliore</p>
+    <p class="small muted" style="margin:16px 0">Excelsior · v5.13.5 · Sarò il migliore</p>
   </div>
 </section>
 </main>
@@ -3620,6 +3620,12 @@ setTimeout(checkUpdate,3000);
 $('#expDate').value=today();
 resetForm();$('#evDate').value=today();fillRem('');snapNow();renderAll();show();
 $('#evTime').addEventListener('input',()=>fillRem($('#evRem').value));
+// v5.13.5: moving the start keeps the event's length (end shifts by the same amount), like Google Calendar
+{const st=$('#evTime'),en=$('#evEnd'),m=v=>v?+v.slice(0,2)*60+ +v.slice(3,5):null,hm=x=>pad(Math.floor(x/60))+':'+pad(x%60);
+  const mark=()=>{st.dataset.prev=st.value};st.addEventListener('focus',mark);en.addEventListener('input',mark);
+  const shift=()=>{const p=m(st.dataset.prev),n=m(st.value),e=m(en.value);
+    if(p!=null&&n!=null&&e!=null&&e>p){en.value=hm(Math.min(23*60+59,n+(e-p)))}st.dataset.prev=st.value};
+  st.addEventListener('input',shift);st.addEventListener('change',shift)}
 ['#mkAmt','#mkFor'].forEach(x=>{const el=$(x);if(el)el.addEventListener('input',()=>{if($('#mkConf').innerHTML){$('#mkConf').innerHTML='';$('#mkAskBtn').hidden=false}})});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
