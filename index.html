@@ -311,7 +311,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
       <span><span class="small muted">Savings pot</span><br><b class="amt" style="font-size:22px" id="potToday">£0</b><br><span class="small muted" id="potTodaySub"></span></span>
     </div></div>
   <div class="quick" data-tb="quick">
-    <button class="ghost" data-act="go" data-to="money">+ Expense</button>
+    <button class="ghost" data-act="quick-exp">+ Expense</button>
     <button class="ghost" data-act="go" data-to="fitness">+ Workout</button>
   </div>
   <div class="pad" data-tb="study"><div class="card" style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:12px">
@@ -751,7 +751,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
         <div class="grid2" style="margin-top:8px"><button class="btn" style="margin:0;background:var(--hot);border-color:var(--hot)" data-act="do-import">Replace</button><button class="ghost" data-act="cancel-import">Cancel</button></div>
       </div>
     </div>
-    <p class="small muted" style="margin:16px 0">Excelsior · v5.13.3 · Sarò il migliore</p>
+    <p class="small muted" style="margin:16px 0">Excelsior · v5.13.4 · Sarò il migliore</p>
   </div>
 </section>
 </main>
@@ -3339,6 +3339,8 @@ document.addEventListener('click',e=>{
   if(/^sk-|^del-sk/.test(a)&&skAct(a,b))return;
   if(/^al-|^del-alert$/.test(a)&&alAct(a,b))return;
   if(a==='go'){location.hash=b.dataset.to}
+  else if(a==='quick-exp'){sub='spend';if(location.hash!=='#money')location.hash='money';else renderMoney(); // v5.13.4: open Spending and jump to the Add expense form
+    setTimeout(()=>{renderMoney();const f=document.querySelector('form[data-form=exp]');if(f){f.scrollIntoView({behavior:'smooth',block:'center'});const i=$('#expAmt');if(i)try{i.focus({preventScroll:true})}catch(e){}}},80)}
   else if(a==='add-ex'){draft.push(blank());renderDraft();const ins=document.querySelectorAll('#exRows input[data-f=name]');ins[ins.length-1].focus()}
   else if(a==='rm-ex'){draft.splice(i,1);if(!draft.length)draft.push(blank());renderDraft()}
   else if(a==='feel'){draft[i].feel=draft[i].feel===b.dataset.v?null:b.dataset.v;renderDraft()}
