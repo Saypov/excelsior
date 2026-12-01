@@ -130,6 +130,9 @@ button{font:600 15px Inter,sans-serif;min-height:44px;border-radius:10px;border:
 .skms{flex:none;width:26px;height:26px;min-height:26px;padding:0;border-radius:50%;border:2px solid var(--line);background:none;color:#fff;font-size:14px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;transition:background .2s,border-color .2s,transform .15s}
 .skms.on{background:var(--good);border-color:var(--good)}.skms:active{transform:scale(.9)}
 .skdone{text-decoration:line-through;opacity:.6}
+.skms-row{flex-wrap:wrap}.sksubs{flex-basis:100%;padding-left:30px}
+.sksub{display:flex;align-items:center;gap:8px;padding:3px 0}.skl{width:12px;color:var(--muted);font-size:13px;flex:none;text-align:right}
+.skms.sm{width:20px;height:20px;min-height:20px;font-size:11px;border-width:2px}
 .sklog{padding:4px 0 8px;border-bottom:1px solid var(--line)}.sklog:last-of-type{border-bottom:0}
 .sklh{flex:1;background:none;border:0;padding:0;min-height:30px;color:inherit;font:inherit;font-weight:600;text-align:left;cursor:pointer}
 .skchev{color:var(--muted);font-size:12px;margin-left:4px}
@@ -756,7 +759,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
         <div class="grid2" style="margin-top:8px"><button class="btn" style="margin:0;background:var(--hot);border-color:var(--hot)" data-act="do-import">Replace</button><button class="ghost" data-act="cancel-import">Cancel</button></div>
       </div>
     </div>
-    <p class="small muted" style="margin:16px 0">Excelsior · v5.13.6 · Sarò il migliore</p>
+    <p class="small muted" style="margin:16px 0">Excelsior · v5.14.0 · Sarò il migliore</p>
   </div>
 </section>
 </main>
@@ -1378,7 +1381,10 @@ function mkAct(a,b){
 /* ---------- Study → Skills (v5.8.0) ---------- */
 // S.skills: {id,name,due,start,ms:[{id,t,done,dd}],links:[{id,t,url}],log:[{id,d,min,note}],u}
 // Long-term things to learn (e.g. lezginka before the Qazaq ball), with target date, steps, practice log and pace.
-let skOpen=null,skLogFor=null,skEdit=null,skDrag=null,skLogEdit=null;const skLogOpen=new Set(),skLogAll=new Set();
+let skOpen=null,skLogFor=null,skEdit=null,skDrag=null,skLogEdit=null,skSubFor=null;
+function skParse(txt){const out=[];txt.split('\n').forEach(raw=>{if(!raw.trim())return;
+  const sub=/^\s+\S/.test(raw)||/^\s*(?:[-•*–]|[a-z][.)])\s+/i.test(raw),t=raw.replace(/^\s*(?:[-•*–]|\d+[.)]|[a-z][.)])\s+/i,'').trim().slice(0,120);if(!t)return;
+  if(sub&&out.length)(out[out.length-1].subs=out[out.length-1].subs||[]).push({id:newId(),t,done:false});else out.push({id:newId(),t,done:false})});return out.slice(0,30)}const skLogOpen=new Set(),skLogAll=new Set();
 // drag-to-reorder steps by the ⠿ handle (pointer events; displaced rows slide into place)
 document.addEventListener('pointerdown',e=>{const g=e.target.closest('.skgrip');if(!g)return;const row=g.closest('.skms-row'),list=row&&row.parentElement;if(!list)return;
   e.preventDefault();try{g.setPointerCapture(e.pointerId)}catch(_){}skDrag={row,list,y0:e.clientY,g};row.classList.add('dragging')});
@@ -1400,13 +1406,13 @@ document.addEventListener('input',e=>{const id=e.target.id;if(id!=='eeD'&&id!=='
 document.addEventListener('input',e=>{const t=e.target;if(t.classList&&t.classList.contains('skta')){t.style.height='auto';t.style.height=Math.min(t.scrollHeight,240)+'px'}});document.addEventListener('pointercancel',skDrop);
 const skWk=d=>{const x=new Date(d+'T12:00:00'),dw=(x.getDay()+6)%7;x.setDate(x.getDate()-dw);return x.getFullYear()+'-'+pad(x.getMonth()+1)+'-'+pad(x.getDate())};
 function skInfo(k){
-  const ms=k.ms||[],done=ms.filter(m=>m.done).length,tot=ms.length,pct=tot?done/tot:0;
+  const ms=k.ms||[],done=ms.filter(m=>m.done).length,tot=ms.length,subDone=sum(ms,m=>(m.subs||[]).filter(x=>x.done).length),pct=tot?sum(ms,m=>m.done?1:(m.subs||[]).length?(m.subs.filter(x=>x.done).length/m.subs.length):0)/tot:0; // v5.14.0: sub-steps move the bar too
   const log=(k.log||[]).slice().sort((a,b)=>b.d.localeCompare(a.d)),last=log[0]?log[0].d:null,since=last?days(last,today()):null;
   let left=null,exp=0,behind=false,overdue=false;
   if(k.due){left=days(today(),k.due);overdue=left<0;const st=k.start||today(),span=Math.max(1,days(st,k.due)),el=Math.min(span,Math.max(0,days(st,today())));exp=el/span;behind=!overdue&&tot>0&&pct<exp-0.15}
   const W=new Set(log.map(l=>skWk(l.d)));let streak=0,w=skWk(today());if(!W.has(w))w=addDays(w,-7);while(W.has(w)){streak++;w=addDays(w,-7)}
   const days1=new Set(log.map(l=>l.d)).size;
-  return {done,tot,pct,last,since,left,exp,behind,overdue,streak,mins:sum(log,l=>+l.min||0),n:log.length,wkN:log.filter(l=>skWk(l.d)===skWk(today())).length,log,xp:days1*10+done*25}}
+  return {done,tot,pct,last,since,left,exp,behind,overdue,streak,mins:sum(log,l=>+l.min||0),n:log.length,wkN:log.filter(l=>skWk(l.d)===skWk(today())).length,log,xp:days1*10+done*25+subDone*10}}
 const skMin=m=>m>=60?Math.floor(m/60)+'h'+(m%60?' '+m%60+'m':''):m+' min';
 const skLeft=i=>i.left==null?'No target date':i.overdue?'Target date passed':i.left===0?'Target is today':i.left===1?'1 day left':i.left<21?i.left+' days left':Math.round(i.left/7)+' weeks left';
 const skNudge=k=>{const i=skInfo(k);return k.due&&!i.overdue&&(i.since==null||i.since>=5)?{k,i}:null};
@@ -1427,8 +1433,11 @@ function skCard(k){
       <div class="grid2" style="margin-top:10px"><button class="ghost" type="button" data-act="sk-logx">Cancel</button><button class="btn" type="submit" style="margin:0">Save</button></div></form>`;
   else h+=`<div class="grid2" style="margin-top:10px"><button class="btn" type="button" data-act="sk-log" data-id="${k.id}" style="margin:0">Practised</button><button class="ghost" type="button" data-act="sk-open" data-id="${k.id}">${open?'Close':'Details'}</button></div>`;
   if(open){
-    h+=`<div class="skdet"><h3>Steps</h3><div class="skmslist" data-id="${k.id}">${(k.ms||[]).map(m=>`<div class="skms-row" data-m="${m.id}">${(k.ms||[]).length>1?'<span class="skgrip" aria-label="Drag to reorder" title="Drag to reorder"><svg viewBox="0 0 12 18" aria-hidden="true"><g fill="currentColor"><circle cx="3" cy="3" r="1.6"/><circle cx="9" cy="3" r="1.6"/><circle cx="3" cy="9" r="1.6"/><circle cx="9" cy="9" r="1.6"/><circle cx="3" cy="15" r="1.6"/><circle cx="9" cy="15" r="1.6"/></g></svg></span>':''}<button type="button" class="skms${m.done?' on':''}" data-act="sk-ms" data-id="${k.id}" data-m="${m.id}" aria-pressed="${!!m.done}" aria-label="Mark step done">${m.done?'✓':''}</button><span class="${m.done?'skdone':''}">${esc(m.t)}${m.done&&m.dd?` <span class="small muted">· ${short(m.dd)}</span>`:''}</span><button type="button" class="paydel" data-act="del-skms" data-id="${k.id}" data-m="${m.id}" aria-label="Remove step">✕</button></div>`).join('')||'<p class="small muted">Break it into small steps you can tick off.</p>'}</div>
-      <form data-form="skstep" data-id="${k.id}" class="inline" style="align-items:flex-start"><textarea name="t" rows="1" class="skta" placeholder="Add steps, one per line" autocomplete="off"></textarea><button class="ghost" type="submit">Add</button></form>
+    h+=`<div class="skdet"><h3>Steps</h3><div class="skmslist" data-id="${k.id}">${(k.ms||[]).map(m=>`<div class="skms-row" data-m="${m.id}">${(k.ms||[]).length>1?'<span class="skgrip" aria-label="Drag to reorder" title="Drag to reorder"><svg viewBox="0 0 12 18" aria-hidden="true"><g fill="currentColor"><circle cx="3" cy="3" r="1.6"/><circle cx="9" cy="3" r="1.6"/><circle cx="3" cy="9" r="1.6"/><circle cx="9" cy="9" r="1.6"/><circle cx="3" cy="15" r="1.6"/><circle cx="9" cy="15" r="1.6"/></g></svg></span>':''}<button type="button" class="skms${m.done?' on':''}" data-act="sk-ms" data-id="${k.id}" data-m="${m.id}" aria-pressed="${!!m.done}" aria-label="Mark step done">${m.done?'✓':''}</button><span class="${m.done?'skdone':''}">${esc(m.t)}${m.done&&m.dd?` <span class="small muted">· ${short(m.dd)}</span>`:''}</span><button type="button" class="paydel" data-act="del-skms" data-id="${k.id}" data-m="${m.id}" aria-label="Remove step">✕</button>
+      <div class="sksubs">${(m.subs||[]).map((y,j)=>`<div class="sksub"><span class="skl">${String.fromCharCode(97+j)}</span><button type="button" class="skms sm${y.done?' on':''}" data-act="sk-sub" data-id="${k.id}" data-m="${m.id}" data-s="${y.id}" aria-pressed="${!!y.done}" aria-label="Mark sub-step done">${y.done?'✓':''}</button><span class="${y.done?'skdone':''}" style="flex:1">${esc(y.t)}</span><button type="button" class="paydel" data-act="del-sksub" data-id="${k.id}" data-m="${m.id}" data-s="${y.id}" aria-label="Remove sub-step">✕</button></div>`).join('')}
+        ${skSubFor===m.id?`<form data-form="sksub" data-id="${k.id}" data-m="${m.id}" class="inline" style="align-items:flex-start;margin:4px 0 4px 30px"><textarea name="t" rows="1" class="skta" placeholder="Sub-steps, one per line" autocomplete="off"></textarea><button class="ghost" type="submit">Add</button><button class="ghost" type="button" data-act="sk-subx" aria-label="Cancel">✕</button></form>`
+          :`<button type="button" class="link small" data-act="sk-addsub" data-id="${k.id}" data-m="${m.id}" style="padding:0 0 0 34px;min-height:28px">+ sub-step</button>`}</div></div>`).join('')||'<p class="small muted">Break it into small steps you can tick off.</p>'}</div>
+      <form data-form="skstep" data-id="${k.id}" class="inline" style="align-items:flex-start"><textarea name="t" rows="1" class="skta" placeholder="Add steps (- for sub-step)" autocomplete="off"></textarea><button class="ghost" type="submit">Add</button></form>
       <h3>Links</h3>${(k.links||[]).map(l=>`<div class="skms-row"><a class="link" href="${esc(l.url)}" target="_blank" rel="noopener" style="padding:0;flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(l.t||l.url)}</a><button type="button" class="paydel" data-act="del-sklink" data-id="${k.id}" data-m="${l.id}" aria-label="Remove link">✕</button></div>`).join('')||'<p class="small muted">Tutorials or videos you learn from.</p>'}
       <form data-form="sklink" data-id="${k.id}"><div class="grid2"><input name="t" placeholder="Title (optional)" autocomplete="off"><input name="url" inputmode="url" placeholder="Link" autocomplete="off" autocapitalize="off" spellcheck="false"></div><button class="ghost" type="submit" style="width:100%;margin-top:8px">Add link</button></form>
       <h3>Practice log</h3>${i.log.slice(0,skLogAll.has(k.id)?999:10).map(l=>l.id===skLogEdit?
@@ -1454,7 +1463,7 @@ function renderSkills(){
    +`<details class="card" id="skNewBox"${L.length?'':' open'}><summary>+ New skill</summary><form data-form="skill">
       <label for="skName">What do you want to learn?</label><input id="skName" placeholder="e.g. Lezginka" autocomplete="off">
       <label for="skDue">Target date (optional)</label><div class="row" style="gap:8px"><input type="date" id="skDue" style="flex:1"><button type="button" class="link" data-act="sk-nodate" data-t="skDue">No date</button></div>
-      <label for="skSteps">Steps (optional, one per line)</label><textarea id="skSteps" rows="4" placeholder="Basic step&#10;Arm positions&#10;1-minute routine&#10;Full dance to music"></textarea>
+      <label for="skSteps">Steps (optional, one per line)</label><textarea id="skSteps" rows="4" placeholder="Car control&#10;- Moving off without stalling&#10;- Hill starts&#10;Junctions and roundabouts"></textarea>
       <label style="display:flex;align-items:center;gap:10px;font-weight:500;margin-top:12px"><input type="checkbox" id="skEv" checked style="width:22px;min-height:22px;height:22px;flex:none"> Add the target date to Events</label>
       <p class="msg" id="skMsg"></p><button class="btn" type="submit">Add skill</button></form></details>`}
 function skAct(a,b){const id=b.dataset.id,k=(S.skills||[]).find(x=>x.id===id),m=b.dataset.m;
@@ -1469,7 +1478,14 @@ function skAct(a,b){const id=b.dataset.id,k=(S.skills||[]).find(x=>x.id===id),m=
   if(a==='sk-logall'){skLogAll.has(id)?skLogAll.delete(id):skLogAll.add(id);renderSkills();return true}
   if(a==='sk-nodate'){const inp=b.dataset.t?$('#'+b.dataset.t):b.parentElement.querySelector('input[type=date]');if(inp)inp.value='';return true}
   if(a==='sk-editx'){skEdit=null;blurC();renderSkills();return true}
-  if(a==='sk-ms'&&k){const x=(k.ms||[]).find(y=>y.id===m);if(!x)return true;x.done=!x.done;x.dd=x.done?today():'';k.u=Date.now();commit();if(x.done)toast('Step done · +25 XP');return true}
+  if(a==='sk-ms'&&k){const x=(k.ms||[]).find(y=>y.id===m);if(!x)return true;x.done=!x.done;x.dd=x.done?today():'';(x.subs||[]).forEach(y=>{if(y.done!==x.done){y.done=x.done;y.dd=x.done?today():''}});k.u=Date.now();commit();if(x.done)toast('Step done · +25 XP');return true}
+  if(a==='sk-sub'&&k){const x=(k.ms||[]).find(y=>y.id===m),y=x&&(x.subs||[]).find(z=>z.id===b.dataset.s);if(!y)return true;y.done=!y.done;y.dd=y.done?today():'';
+    const all=x.subs.every(z=>z.done);if(all!==!!x.done){x.done=all;x.dd=all?today():''}k.u=Date.now();commit();toast(all&&y.done?'Step done · +25 XP':y.done?'Sub-step done · +10 XP':'Sub-step unticked');return true}
+  if(a==='sk-addsub'){skSubFor=skSubFor===m?null:m;renderSkills();setTimeout(()=>{const t=document.querySelector('form[data-form=sksub] textarea');if(t)t.focus()},0);return true}
+  if(a==='sk-subx'){skSubFor=null;blurC();renderSkills();return true}
+  if(a==='del-sksub'&&k){const x=(k.ms||[]).find(y=>y.id===m);if(!x||!x.subs)return true;const ix=x.subs.findIndex(z=>z.id===b.dataset.s);if(ix<0)return true;const it=x.subs.splice(ix,1)[0];
+    if(x.subs.length&&x.subs.every(z=>z.done)&&!x.done){x.done=true;x.dd=today()}k.u=Date.now();commit();
+    toast('Sub-step removed',()=>{const kk=(S.skills||[]).find(z=>z.id===id),xx=kk&&(kk.ms||[]).find(z=>z.id===m);if(!xx)return;xx.subs=xx.subs||[];xx.subs.splice(Math.min(ix,xx.subs.length),0,it);if(!it.done){xx.done=false;xx.dd=''}kk.u=Date.now();commit()});return true}
   if(a==='del-skms'||a==='del-sklink'||a==='del-sklog'){if(!k)return true;const f=a==='del-skms'?'ms':a==='del-sklink'?'links':'log',arr=k[f]||[],ix=arr.findIndex(y=>y.id===m);if(ix<0)return true;const it=arr.splice(ix,1)[0];k.u=Date.now();commit();
     toast((f==='ms'?'Step':f==='links'?'Link':'Session')+' removed',()=>{const y=(S.skills||[]).find(z=>z.id===id);if(!y)return;y[f]=y[f]||[];y[f].splice(Math.min(ix,y[f].length),0,it);y.u=Date.now();commit()});return true}
   if(a==='del-skill'){if(skOpen===id)skOpen=null;removeWith('skills',id,'Skill');return true}
@@ -1477,12 +1493,14 @@ function skAct(a,b){const id=b.dataset.id,k=(S.skills||[]).find(x=>x.id===id),m=
 function skForm(k,f){const blurC=()=>{try{document.activeElement&&document.activeElement.blur()}catch(e){}};
   if(k==='skill'){const name=$('#skName').value.trim().slice(0,60),due=$('#skDue').value||'';if(!name){$('#skMsg').textContent='Give it a name.';return true}
     const due2=due&&due>today()?due:''; // iOS fills today's date as soon as the picker opens, so today/past = no date
-    const ms=$('#skSteps').value.split('\n').map(x=>x.replace(/^\s*(?:[-•*]|\d+[.)])\s+/,'').trim()).filter(Boolean).slice(0,30).map(t=>({id:newId(),t:t.slice(0,80),done:false}));
+    const ms=skParse($('#skSteps').value);
     S.skills=S.skills||[];const o={id:newId(),name,due:due2,start:today(),ms,links:[],log:[],u:Date.now()};S.skills.push(o);
     if(due2&&$('#skEv').checked){S.events=S.events||[];S.events.push({id:newId(),title:name+' — target',d:due2,time:'',end:'',cat:'other',note:'From Study → Skills',done:false,rem:'am',u:Date.now()})}
     skOpen=o.id;blurC();commit();toast('Skill added');return true}
   const x=(S.skills||[]).find(y=>y.id===f.dataset.id);if(!x)return true;const v=n=>{const el=f.querySelector(`[name=${n}]`);return el?el.value.trim():''};
-  if(k==='skstep'){const L=f.querySelector('[name=t]').value.split('\n').map(t=>t.replace(/^\s*(?:[-•*]|\d+[.)])\s+/,'').trim().slice(0,80)).filter(Boolean).slice(0,30);if(!L.length)return true;x.ms=x.ms||[];L.forEach(t=>x.ms.push({id:newId(),t,done:false}));x.u=Date.now();f.querySelector('[name=t]').value='';blurC();commit();toast(L.length>1?L.length+' steps added':'Step added');return true}
+  if(k==='skstep'){const L=skParse(f.querySelector('[name=t]').value);if(!L.length)return true;x.ms=x.ms||[];L.forEach(st=>x.ms.push(st));x.u=Date.now();f.querySelector('[name=t]').value='';blurC();commit();toast(L.length>1?L.length+' steps added':'Step added');return true}
+  if(k==='sksub'){const st=(x.ms||[]).find(y=>y.id===f.dataset.m);if(!st)return true;const L=f.querySelector('[name=t]').value.split('\n').map(t=>t.replace(/^\s*(?:[-•*–]|\d+[.)]|[a-z][.)])\s+/i,'').trim().slice(0,120)).filter(Boolean).slice(0,20);if(!L.length)return true;
+    st.subs=st.subs||[];L.forEach(t=>st.subs.push({id:newId(),t,done:false}));st.done=false;st.dd='';x.u=Date.now();skSubFor=null;blurC();commit();toast(L.length>1?L.length+' sub-steps added':'Sub-step added');return true}
   if(k==='sklink'){let u=v('url');if(!u)return true;if(!/^https?:\/\//i.test(u))u='https://'+u;x.links=x.links||[];x.links.push({id:newId(),t:v('t').slice(0,60),url:u.slice(0,500)});x.u=Date.now();blurC();commit();return true}
   if(k==='sklog'){const d=/^\d{4}-\d{2}-\d{2}$/.test(v('d'))&&v('d')<=today()?v('d'):today(),mn=Math.max(0,Math.min(600,Math.round(num(v('min'))||0)));
     const first=!(x.log||[]).some(l=>l.d===d);x.log=x.log||[];x.log.push({id:newId(),d,min:mn||0,note:v('note').slice(0,2000)});x.u=Date.now();skLogFor=null;blurC();commit();toast(first?'Practice logged · +10 XP':'Practice logged');return true}
