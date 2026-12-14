@@ -388,6 +388,12 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
         <label for="payDay">Money arrives on</label>
         <select id="payDay"></select>
         <p class="small muted" id="payHint" style="margin-top:6px"></p>
+        <button class="link" type="button" data-act="np-open" id="npOpen" style="padding:0;margin-top:2px">Start a new period today</button>
+        <form data-form="newper" id="npForm" hidden style="margin-top:6px">
+          <label for="npDay">Next periods start on</label><select id="npDay"></select>
+          <p class="small muted" id="npHint" style="margin-top:6px"></p>
+          <div class="grid2" style="margin-top:10px"><button class="ghost" type="button" data-act="np-x">Cancel</button><button class="btn" type="submit" style="margin:0">Start new period</button></div>
+        </form>
       </div>
       <div class="card">
         <div class="row"><span class="muted small">Savings pot</span><button class="link" data-act="pot-adj">Adjust</button></div>
@@ -759,7 +765,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
         <div class="grid2" style="margin-top:8px"><button class="btn" style="margin:0;background:var(--hot);border-color:var(--hot)" data-act="do-import">Replace</button><button class="ghost" data-act="cancel-import">Cancel</button></div>
       </div>
     </div>
-    <p class="small muted" style="margin:16px 0">Excelsior · v5.14.0 · Sarò il migliore</p>
+    <p class="small muted" style="margin:16px 0">Excelsior · v5.14.1 · Sarò il migliore</p>
   </div>
 </section>
 </main>
@@ -1028,7 +1034,8 @@ function closedPeriods(){
   return out;
 }
 {const sel=document.getElementById('payDay'),o=n=>n+(n%10===1&&n!==11?'st':n%10===2&&n!==12?'nd':n%10===3&&n!==13?'rd':'th');
-  if(sel)sel.innerHTML=Array.from({length:31},(_,i)=>`<option value="${i+1}">${i===0?'1st of the month (calendar months)':'The '+o(i+1)}</option>`).join('')}
+  const opts=Array.from({length:31},(_,i)=>`<option value="${i+1}">${i===0?'1st of the month (calendar months)':'The '+o(i+1)}</option>`).join('');
+  if(sel)sel.innerHTML=opts;const nps=document.getElementById('npDay');if(nps)nps.innerHTML=opts}
 // Past periods (v5.11.0): read-only history of closed budget periods, newest first; tap one for its categories and expenses.
 let histOpen=null,histAll=false;
 function renderHistory(){
@@ -1057,11 +1064,25 @@ function renderPotAdj(){const box=$('#potAdjList');if(!box)return;const L=(S.pot
       <label>Note</label><input name="note" value="${esc(x.note||'')}" autocomplete="off"><div class="grid2" style="margin-top:10px"><button class="ghost" type="button" data-act="potadj-x">Cancel</button><button class="btn" type="submit" style="margin:0">Save</button></div></form></li>`
     :`<li class="li padj"><span style="flex:1;min-width:0;overflow-wrap:anywhere"><b>${esc(x.note||(x.amt<0?'Taken out':'Added'))}</b><br><span class="small muted">${x.d?short(x.d):''}</span></span><span style="display:flex;align-items:center;gap:8px;flex:none"><span class="amt${x.amt<0?' neg':''}">${x.amt<0?'−':'+'}${sm(Math.abs(x.amt))}</span>
       <button class="x" type="button" data-act="potadj-edit" data-id="${x.id}" aria-label="Edit adjustment" style="font-size:15px">✎</button><button class="x" type="button" data-act="del-potadj" data-id="${x.id}" aria-label="Delete adjustment">×</button></span></li>`).join('')}</ul>`:'')}
+// v5.14.1: a pay-day change only replaces a change made TODAY in this period (quick undo). A change that started this period on an
+// earlier day (e.g. Rasul's 23 Nov one) is kept, so earlier periods never move; the new day then closes the current period at its
+// next pay date on or before today. Rules carry at (date made); np = started by "Start a new period today".
 function setPayDay(day){
   day=Math.max(1,Math.min(31,Math.round(day)||1));const t=today();
-  let R=payRules();const cur=periodOf(t,R).s;R=R.filter(r=>r.from<cur); // a change made earlier in this same period is replaced, not stacked
-  if(payDayAt(t,R)!==day){const base=periodOf(t,R).s,f=payOnOrBefore(t,day);R.push({from:f<base?base:f,day})}
+  let R=payRules();const cur=periodOf(t,R).s;R=R.filter(r=>r.from<cur||(r.from===cur&&(r.np||r.at!==t)));
+  if(payDayAt(t,R)!==day){const f=payOnOrBefore(t,day),at=R.find(r=>r.from===cur);
+    if(f>cur)R.push({from:f,day,at:t});else if(at)at.day=day;else R.push({from:cur,day,at:t})}
   const B0=periodOf(t).B;S.payRules=R;S.budgets=S.budgets||{};{const k=periodOf(t).key;if(S.budgets[k]==null)S.budgets[k]=B0}commit();const P=periodOf(t);toast(P.cal&&day===1?'Budget follows calendar months':'Budget period: '+short(P.s)+' – '+short(P.e))}
+// v5.14.1: end the current period yesterday and start a new one today; earlier periods keep their boundaries and budgets.
+const npRules=(day,t=today())=>payRules().filter(r=>r.from<t).concat([{from:t,day,at:t,np:1}]);
+function npPreview(){const h=$('#npHint');if(!h)return;const t=today(),day=+$('#npDay').value||1,P0=periodOf(t),P=periodOf(t,npRules(day,t));
+  h.textContent=(P0.s<t?'Your '+short(P0.sx&&P0.sx<P0.s?P0.sx:P0.s)+' – '+short(addDays(t,-1))+' period closes with its '+sm(P0.B)+' budget. ':'')+'New period: '+short(P.s)+' – '+short(P.e)+'. You can then set its budget.'}
+function startNewPeriod(day){
+  day=Math.max(1,Math.min(31,Math.round(day)||1));const t=today(),P0=periodOf(t);
+  if(P0.s===t){setPayDay(day);return}
+  S.budgets=S.budgets||{};if(S.budgets[P0.key]==null)S.budgets[P0.key]=P0.B; // pin the closing period's budget
+  const R=npRules(day,t);S.payRules=R;{const k=periodOf(t,R).key;if(S.budgets[k]==null)S.budgets[k]=P0.B}
+  commit();const P=periodOf(t);toast('New period: '+short(P.s)+' – '+short(P.e))}
 function potInfo(){
   const months=closedPeriods().reduce((t,P)=>t+periodLeftover(P),0);
   const adj=sum(S.potAdj||[],x=>x.amt);
@@ -1300,7 +1321,8 @@ function renderMoney(){
   $('#cats').innerHTML=CATS.map(c=>`<button type="button" data-act="cat" data-v="${c[0]}" class="${expCat===c[0]?'on':''}">${c[1]}</button>`).join('');
   {const pd2=payDayAt(today());if(document.activeElement!==$('#payDay'))$('#payDay').value=String(pd2);
    $('#payHint').textContent=P.cal&&pd2===1?'Budget runs by calendar month (1st to last day).':'This period: '+short(P.s)+' – '+short(P.e)+(pd2>28?' (in short months it starts on the last day).':'.');
-   $('#expHead').textContent=P.cal?'This month':'This period';}
+   $('#expHead').textContent=P.cal?'This month':'This period';
+   {const o=$('#npOpen');if(o){o.hidden=P.s===today();if(o.hidden)$('#npForm').hidden=true}}}
   const mon=S.expenses.filter(e=>inP(P,e)).sort((a,b)=>b.d.localeCompare(a.d)||(b.t||0)-(a.t||0));
   const by={},byL={};mon.forEach(e=>{by[e.cat]=(by[e.cat]||0)+e.amt;(byL[e.cat]=byL[e.cat]||[]).push(e)});
   const ks=Object.keys(by).sort((a,b)=>by[b]-by[a]);
@@ -3457,6 +3479,8 @@ document.addEventListener('click',e=>{
   else if(a==='hist-open'){histOpen=histOpen===b.dataset.k?null:b.dataset.k;renderHistory()}
   else if(a==='hist-bud'){const f=b.closest('.skdet').querySelector('.histbud');if(f){f.hidden=!f.hidden;if(!f.hidden)f.querySelector('input').focus()}}
   else if(a==='hist-all'){histAll=!histAll;renderHistory()}
+  else if(a==='np-open'){const f=$('#npForm');f.hidden=!f.hidden;if(!f.hidden){$('#npDay').value=String(+today().slice(8));npPreview()}}
+  else if(a==='np-x'){$('#npForm').hidden=true}
   else if(a==='me-bud'){const f=$('#meBudF');if(f){f.hidden=!f.hidden;if(!f.hidden)f.querySelector('input').focus()}}
   else if(a==='me-ok'){S.monthAck=S.monthAck||{};S.monthAck[b.dataset.v]=true;commit();toast('Kept in your savings pot')}
   else if(a==='me-put'){const lm=b.dataset.v,p=S.plans.find(x=>x.id===$('#meSel').value),lo=periodLeftover(periodByKey(lm));if(!p||!(lo>0))return;const amt=Math.min(lo,planInfo(p).left);p.contribs.push({d:today(),amt});S.monthAck=S.monthAck||{};S.monthAck[lm]=true;commit();toast(money(amt)+' put towards '+p.name)}
@@ -3525,6 +3549,7 @@ document.addEventListener('change',e=>{
   if(e.target.id==='lPack'){S.lpack=Object.assign({},S.lpack||{},{[lang]:e.target.value});queue=[];cur=null;sessionDone=0;if(typeof wq!=='undefined'){wq=[];wcur=null;wres=null}commit();renderLang()}
   if(e.target.id==='setName'){S.name=e.target.value.trim()||'Rasul';commit()}
   if(e.target.id==='payDay'){setPayDay(+e.target.value);return}
+  if(e.target.id==='npDay'){npPreview();return}
   if(e.target.dataset&&e.target.dataset.tl){const L=Object.assign({order:tlOrder(),hide:{}},S.todayLayout);L.hide=Object.assign({},L.hide);if(e.target.checked)delete L.hide[e.target.dataset.tl];else L.hide[e.target.dataset.tl]=true;S.todayLayout=L;commit();return}
   if(e.target.id==='budget'){const n0=num(e.target.value),n=n0>=0?toGBP(n0):n0;if(n>=0){S.budget=n;S.budgets=S.budgets||{};S.budgets[periodOf(today()).key]=n;commit()}else e.target.value=periodOf(today()).B}
 });
@@ -3617,6 +3642,7 @@ document.addEventListener('submit',e=>{
     const n=parseFloat(String(f.amt.value).replace(',','.').replace(/[−–]/g,'-').replace(/[^0-9.\-]/g,''));if(!n)return;
     const shown=spUSD()?r2s(x.amt*fxRate()):x.amt;if(Math.abs(n-shown)>0.004)x.amt=r2s(toGBP(n));
     const d=f.d.value;if(/^\d{4}-\d{2}-\d{2}$/.test(d)&&d<=today())x.d=d;x.note=f.note.value.trim().slice(0,60);x.u=Date.now();potAdjEdit=null;commit();toast('Adjustment updated')}
+  else if(k==='newper'){startNewPeriod(+$('#npDay').value);f.hidden=true}
   else if(k==='mebud'){const n=num(f.querySelector('input').value);if(!(n>=0))return;S.budgets=S.budgets||{};
     const cur=periodOf(today());if(S.budgets[cur.key]==null)S.budgets[cur.key]=cur.B; // pin the current period first so the correction can't leak into it
     S.budgets[f.dataset.k]=toGBP(n);commit();toast('Budget for that period updated')}
