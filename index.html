@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&text=%D0%9C%D0%B0%D0%B9%D0%BA%D0%BBSay&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Caveat:wght@500;600;700&family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Caveat:wght@500;600;700&family=Inter:wght@400;500;600&family=Rubik:wght@500;600;800&family=Sora:wght@600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a personal coach in your pocket — direct, encouraging, no fluff
    IDEA: a passbook crossed with a training notebook: every entry stamped, totals up front
@@ -228,6 +228,43 @@ button{font:600 15px Inter,sans-serif;min-height:44px;border-radius:10px;border:
 #foldBox .f-bar button:active{background:#ece7d2}
 #foldBox.f-kb .f-bar{position:fixed;z-index:7}
 #foldBox.f-kb .f-sheet{margin-top:70px}
+/* second paper (v5.16.0): a white hand-drawn ring pad on black, glowing yellow headings, random dust inside (foDust) */
+#foldBox .f-draw{display:none}
+#foldBox .f-pap{flex:none;width:44px;min-height:44px;padding:0;border:0;background:none;display:grid;place-items:center}
+#foldBox .f-pap i,#foldBox .f-sw{width:22px;height:26px;border-radius:3px;border:1.5px solid #8b93a6;background:#0a0a0a;box-shadow:inset 0 5px 0 #f5e15a}
+#foldBox.f-night .f-pap i,#foldBox .f-sw.sq{background:linear-gradient(90deg,#0000 6px,#a9b6c2 0) 0 0/7px 100%,linear-gradient(#0000 6px,#a9b6c2 0) 0 0/100% 7px,#f8f6e9;box-shadow:none}
+#foldBox .f-sw{display:inline-block;width:16px;height:19px;vertical-align:-4px;margin-right:8px}
+#foldBox.f-night .f-sheet{--pen:#f7f7f5;--pencil:#b9b7ae;--red:#ff7f70;--yel:#f5e15a;color-scheme:dark;position:relative;isolation:isolate;background:#000;border-radius:12px;margin:14px -10px 0;padding:36px 9px 24px 19px;filter:none;font-family:Rubik,system-ui,sans-serif}
+#foldBox.f-night.f-kb .f-sheet{margin-top:70px}
+#foldBox.f-night .f-draw{display:block;position:absolute;z-index:6;pointer-events:none;overflow:visible;fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round}
+#foldBox .f-draw path{vector-effect:non-scaling-stroke}
+#foldBox .f-d1{left:19px;top:36px;width:calc(100% - 28px);height:calc(100% - 60px);stroke-width:4.5}
+#foldBox .f-d2{left:8px;top:36px;width:11px;height:calc(100% - 48px);stroke-width:3.5}
+#foldBox .f-d3{left:8px;bottom:12px;width:calc(100% - 17px);height:12px;stroke-width:3.5}
+#foldBox.f-night .f-rings{display:flex;justify-content:space-around;left:19px;right:9px;top:8px}
+#foldBox .f-rings svg{width:40px;height:52px;overflow:visible;flex:none}
+#foldBox.f-night .f-win{background:#050505}
+#foldBox.f-night .f-col{clip-path:none;padding:30px 0 12px;background:var(--dust,none) 0 0/620px 900px,#070607}
+#foldBox.f-night .k1{background-position:-290px -210px}#foldBox.f-night .k2{background-position:-120px -480px}#foldBox.f-night .k3{background-position:-400px -90px}
+#foldBox.f-night .f-col::after,#foldBox.f-night .f-col.k0::after{background:none;border-left:1.5px dashed #ffffff3d}
+#foldBox.f-night .f-col:first-child::after{border:0}
+#foldBox.f-night .f-flap::after{border:0;box-shadow:inset 3px 0 0 #fff}
+#foldBox.f-night .f-hd{height:46px;padding:0 12px;justify-content:center;font-size:20px;font-weight:800;text-transform:uppercase;letter-spacing:.02em;color:var(--yel);text-shadow:0 0 14px #f5e15a99,0 0 4px #f5e15a55}
+#foldBox.f-night .f-hd span{transform:none;border-bottom:2px solid #fff;border-radius:40% 60%/3px;padding:0 0 7px;width:88%;text-align:center}
+#foldBox.f-night .f-cell{font-size:17px;line-height:1.15;font-weight:500}
+#foldBox.f-night .f-cell.f-lg{font-size:15px}
+#foldBox.f-night .f-cell::before{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,#fff0,#ffffff24 12% 80%,#fff0)}
+#foldBox.f-night button.f-cell.f-pk::after{font-size:13px;transform:none;margin:0}
+#foldBox.f-night button.f-cell:active{background:#ffffff14}
+#foldBox.f-night .f-blank input{color:var(--yel);caret-color:var(--yel);font:600 17px Rubik,system-ui,sans-serif}
+#foldBox.f-night .f-blank input:focus{background:linear-gradient(#f5e15a,#f5e15a) 14px calc(100% - 13px)/calc(100% - 28px) 2px no-repeat,#f5e15a12}
+#foldBox.f-night .f-peek{background:#1b1a16;box-shadow:inset 0 0 0 1.5px #fff}
+#foldBox.f-night .f-res b{line-height:1.12}#foldBox.f-night .f-res .good{color:var(--yel)}#foldBox.f-night .f-res .good i{color:#fff}
+#foldBox.f-night .f-res s{font-size:14px;line-height:1.2;color:#d8d5c4}
+#foldBox.f-night .f-res .small{font-size:13px;line-height:1.2}
+#foldBox.f-night .f-res button{font:500 13px/1 Rubik,system-ui,sans-serif}
+#foldBox.f-night .f-bar button{background:#0b0b0b;color:#fff;border:2px solid #f7f7f5;font-family:Rubik,system-ui,sans-serif}
+#foldBox.f-night .f-bar button:active{background:#f5e15a;color:#111}
 #foldBox .f-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 12px}
 #foldBox .f-steps i{height:4px;border-radius:4px;background:var(--line)}#foldBox .f-steps i.d{background:var(--blue)}
 #foldBox .f-miss{border-top:1px solid var(--line);padding:10px 0;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:2px 12px}#foldBox .f-miss>span:last-child{grid-column:1/-1}
@@ -816,7 +853,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
         <div class="grid2" style="margin-top:8px"><button class="btn" style="margin:0;background:var(--hot);border-color:var(--hot)" data-act="do-import">Replace</button><button class="ghost" data-act="cancel-import">Cancel</button></div>
       </div>
     </div>
-    <p class="small muted" style="margin:16px 0">Excelsior · v5.15.1 · Sarò il migliore</p>
+    <p class="small muted" style="margin:16px 0">Excelsior · v5.16.0 · Sarò il migliore</p>
   </div>
 </section>
 </main>
@@ -1989,6 +2026,25 @@ function foNew(rows){
     rows=poolCards().map(c=>({c,k:-Math.log(Math.random()||1e-9)/wt(c)})).sort((a,b)=>a.k-b.k).slice(0,FS.size).map(x=>x.c);FS.sl=lang}
   if(!rows.length)return;
   FS={size:FS.size,sl:FS.sl,id:Date.now(),step:'study',xp:0,rows:rows.map(w=>({id:w.id,f:w.f,b:w.b,a:['',''],p:[0,0],g:[null,null]}))};foGo('study')}
+// Paper: '' = squared notebook page, 'night' = drawn ring pad on black. Per device, like the app themes.
+let foPap='';try{foPap=localStorage.getItem('excelsior-fold-paper')||''}catch(e){}
+let foDustFor=null;
+function foPaper(){const box=$('#foldBox'),n=foPap==='night';box.classList.toggle('f-night',n);const k=FS.id||1;if(n&&FS.step!=='setup'&&foDustFor!==k){foDustFor=k;box.style.setProperty('--dust','url('+foDust(k)+')')}}
+// Dust and scratches, different for every sheet: grain, specks, faint film lines and a few crumbling smudges
+function foDust(seed){let z=seed%2147483646+1;const R=(a,b)=>{z=(z*48271)%2147483647;return a+(b-a)*z/2147483647},W=620,H=900,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');if(!x)return '';
+  x.fillStyle='#070607';x.fillRect(0,0,W,H);
+  for(let i=0;i<9000;i++){x.fillStyle=`rgba(255,250,245,${R(.01,.06)})`;x.fillRect(R(0,W),R(0,H),R(1,2.4),R(1,2.4))}
+  for(let i=0;i<110;i++){x.fillStyle=`rgba(235,232,226,${R(.12,R(.2,.75))})`;x.beginPath();x.arc(R(0,W),R(0,H),R(.4,1.5),0,7);x.fill()}
+  for(let i=0;i<9;i++){const y=Math.round(R(0,H)),a=R(-W*.3,W*.6),b=a+R(W*.4,W*1.2),g=x.createLinearGradient(a,0,b,0),o=R(.1,.3);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.25,`rgba(255,255,255,${o})`);g.addColorStop(.8,`rgba(255,255,255,${o*.7})`);g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(a,y,b-a,1)}
+  for(let t=0;t<8;t++){let px=R(20,W-20),py=R(0,H-160),an=R(.9,2.2),am=2;const n=R(18,60);
+    for(let i=0;i<n;i++){an+=R(-.22,.22);am=Math.max(.6,Math.min(8,am+R(-2.2,2.2)));px+=Math.cos(an)*4;py+=Math.sin(an)*4;if(R(0,1)<.42){am=R(.6,4);continue} // breaks off, then starts again thinner or thicker
+      const o=R(.04,.3);for(let j=0;j<4+am;j++){x.fillStyle=`rgba(200,198,196,${R(.02,o)})`;x.beginPath();x.ellipse(px+R(-am,am),py+R(-4,4),R(.4,1+am*.35),R(.3,1.6),R(0,3),0,7);x.fill()}}}
+  return c.toDataURL('image/jpeg',.85)}
+const foDraw=(()=>{let z=11;const R=(a,b)=>{z=(z*48271)%2147483647;return +(a+(b-a)*z/2147483647).toFixed(1)};
+  const ring=()=>{const t=R(0,5),l=R(1,5),w=R(35,39),h=R(43,46);return `<svg viewBox="0 0 40 52"><path stroke-width="3" d="M${l} 30C${l} ${R(8,13)} ${R(9,14)} ${t} ${R(22,26)} ${t}S${w} ${R(9,12)} ${w} ${R(15,19)}C${w} ${R(25,29)} ${R(27,31)} ${R(32,35)} 19 ${h-2}"/><ellipse cx="15" cy="${h}" rx="4.6" ry="5.4" stroke-width="3" fill="#070607"/></svg>`};
+  const sv=(k,d)=>`<svg class="f-draw ${k}" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${d}"/></svg>`;
+  return sv('f-d1','M-.6 .1C30 -.25 70 .25 100.3 0C99.6 22 100.4 40 99.4 62S99.9 90 99 100C70 99.2 40 100.5 0 99.8C.6 78 -.6 60 .5 40S-.4 12 .2 0')+sv('f-d2','M100 0L8 1.4C-4 30 16 48 6 66S4 90 6 100L100 98.6')+sv('f-d3','M0 100C30 82 62 108 94 94L100 0')+`<div class="f-draw f-rings" aria-hidden="true">${Array.from({length:7},ring).join('')}</div>`})();
+const foPapBtn=()=>`<button type="button" class="f-pap" data-act="fo-pap" aria-label="Switch paper" title="Switch paper"><i></i></button>`;
 const foTopH=()=>{const t=document.querySelector('.top');return t?t.offsetHeight:0};
 function foGo(step){FS.step=step;foSave();renderLang();foScroll()}
 function foScroll(sm){const y=$('#foldBox').getBoundingClientRect().top+scrollY-foTopH();window.scrollTo({top:Math.max(0,FS.step==='setup'?0:y),behavior:sm?'smooth':'auto'})}
@@ -2020,17 +2076,18 @@ function foRes(r,f,i){const t=f?r.b:r.f,g=r.g[f],a=r.a[f].trim();
   if(g==='good')return `<div class="f-cell f-res${foBig(t)}"><b class="good"><i>✓</i> ${esc(a||t)}</b>${r.own&&f?'<span class="small">you marked it right</span>':r.p[f]?'<span class="small">peeked</span>':''}</div>`;
   return `<div class="f-cell f-res${foBig(t)}">${a?`<span class="f-ln"><s>${esc(a)}</s>${f?`<button type="button" data-act="fo-own" data-i="${i}">I was right</button>`:''}</span>`:'<span class="small">left blank</span>'}<b>${!f&&g==='ok'?diffHtml(a,t):esc(t)}</b></div>`}
 function foSheet(f,done){const cue=f?'f':'b',ans=f?'b':'f',cn=f?foN():'English',an=f?'English':foN(),last=FS.rows.length-1;
-  return `<div class="f-sheet"><div class="f-win"><div class="f-track"><div class="f-col k${f+1}">${foHd(cn)}${FS.rows.map((r,i)=>done?`<div class="f-cell${foBig(r[cue])}">${esc(r[cue])}</div>`:`<button type="button" class="f-cell${foBig(r[cue])}${r.p[f]?' f-pk':''}" data-peek="${i}" aria-label="${esc(r[cue])}. Hold to peek">${esc(r[cue])}</button>`).join('')}</div>
+  return `<div class="f-sheet">${foDraw}<div class="f-win"><div class="f-track"><div class="f-col k${f+1}">${foHd(cn)}${FS.rows.map((r,i)=>done?`<div class="f-cell${foBig(r[cue])}">${esc(r[cue])}</div>`:`<button type="button" class="f-cell${foBig(r[cue])}${r.p[f]?' f-pk':''}" data-peek="${i}" aria-label="${esc(r[cue])}. Hold to peek">${esc(r[cue])}</button>`).join('')}</div>
   <div class="f-col k${f+2}">${foHd(an)}${FS.rows.map((r,i)=>done?foRes(r,f,i):`<div class="f-cell f-blank"><input id="fo${i}" data-fo="${i}" value="${esc(r.a[f])}" aria-label="${an} for ${esc(r[cue])}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="${i<last?'next':'done'}"><div class="f-peek${foBig(r[ans])}" id="fp${i}" aria-live="polite"></div></div>`).join('')}</div></div></div></div>`}
-const foHead=(n,t,d)=>`<div class="row" style="align-items:center"><h2 style="margin:0">${t}</h2><button type="button" class="link" data-act="fo-leave">Leave sheet</button></div><div class="f-steps" role="img" aria-label="Step ${n} of 3">${[1,2,3].map(i=>`<i class="${i<=n?'d':''}"></i>`).join('')}</div><p class="small muted">${d}</p>`;
-const foStrip=(a,b,c)=>`<div class="f-sheet"><div class="f-win"><div class="f-track" id="foTrk">${a}${b}${c}</div></div></div>`;
-function renderFold(){const box=$('#foldBox'),s=FS.step;if(!box)return;
+const foHead=(n,t,d)=>`<div class="row" style="align-items:center"><h2 style="margin:0">${t}</h2><span style="display:flex;align-items:center;flex:none">${foPapBtn()}<button type="button" class="link" data-act="fo-leave" aria-label="Leave sheet">Leave</button></span></div><div class="f-steps" role="img" aria-label="Step ${n} of 3">${[1,2,3].map(i=>`<i class="${i<=n?'d':''}"></i>`).join('')}</div><p class="small muted">${d}</p>`;
+const foStrip=(a,b,c)=>`<div class="f-sheet">${foDraw}<div class="f-win"><div class="f-track" id="foTrk">${a}${b}${c}</div></div></div>`;
+function renderFold(){const box=$('#foldBox'),s=FS.step;if(!box)return;foPaper();
   if(s!=='setup'){const sig=FS.id+s;if(sig===foSig)return;foSig=sig}else foSig=''; // a sync in the background must not redraw a sheet being written
   box.style.setProperty('--ftop',foTopH()+'px');
   if(s==='setup'){const n=poolCards().length;
     box.innerHTML=!n&&!FS.back?`<div class="empty" style="margin-top:12px">Add some ${LN[lang]} words first, then fold a sheet here.</div>`:
     `<div class="flash"><p class="small muted">Fold mode · ${LN[lang]}</p><div class="w" style="font-size:22px">Study, fold, write it back</div><p class="small muted">Study both columns, fold the ${LN[lang]} away and write it from the English. Then fold again and write the English.</p>
     <p class="small" style="font-weight:600;margin:14px 0 6px">Words on the sheet</p><div class="subtabs" style="margin:0" role="group">${[10,15,20].map(z=>`<button type="button" data-act="fo-size" data-v="${z}" class="${FS.size===z?'on':''}">${z}</button>`).join('')}</div>
+    <p class="small" style="font-weight:600;margin:14px 0 6px">Paper</p><div class="subtabs" style="margin:0;grid-template-columns:1fr 1fr" role="group">${[['','Squared','sq'],['night','Black','']].map(z=>`<button type="button" data-act="fo-pap" data-v="${z[0]}" class="${foPap===z[0]?'on':''}"><span class="f-sw ${z[2]}"></span>${z[1]}</button>`).join('')}</div>
     ${FS.back?`<button type="button" class="btn" data-act="fo-resume">Continue your ${foN()} sheet</button>`:''}${n?`<button type="button" class="${FS.back?'ghost':'btn'}" ${FS.back?'style="width:100%;margin-top:8px"':''} data-act="fo-new">New sheet${n<FS.size?` · ${n} word${n>1?'s':''}`:''}</button>`:''}</div>`}
   else if(s==='study')box.innerHTML=foHead(1,'Study the pairs',`Read both columns. When you’re ready, fold the ${foN()} away.`)+foStrip(`<div class="f-col f-flap k0">${foPlain(foN(),'f')}</div>`,`<div class="f-col k1">${foPlain('English','b')}</div>`,`<div class="f-col k2">${foEmpty(foN())}</div>`)+`<button type="button" class="btn" data-act="fo-fold" data-v="w0">Fold the ${foN()} away</button>`;
   else if(s==='w0'||s==='w1'){const f=+s[1];
@@ -2048,6 +2105,7 @@ function foFold(next){if(foBusy)return;foBusy=true;const id=FS.id,from=FS.step;
   setTimeout(()=>{const t=$('#foTrk');if(t)t.classList.add('f-go');setTimeout(()=>{foBusy=false;if(FS.id!==id||FS.step!==from)return;foGo(next);const i=$('#fo0');if(i)i.focus({preventScroll:true})},calm||!t?0:800)},up&&!calm?350:0)}
 function foAct(a,b){const v=b.dataset.v;
   if(foBusy)return;
+  if(a==='fo-pap'){foPap=v==null?(foPap?'':'night'):v;try{localStorage.setItem('excelsior-fold-paper',foPap)}catch(e){}if(FS.step==='setup')renderFold();else foPaper();return} // on a sheet only the look changes, so typing is kept
   if(a==='fo-size'){FS.size=+v;foSave();renderFold()}
   else if(a==='fo-new'){if(FS.step==='res')lang=FS.sl;foNew()}
   else if(a==='fo-again')foNew(foWeak());
