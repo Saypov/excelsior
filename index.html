@@ -221,8 +221,13 @@ button{font:600 15px Inter,sans-serif;min-height:44px;border-radius:10px;border:
 #foldBox .f-ln{display:flex;width:100%;justify-content:space-between;align-items:center;gap:6px}#foldBox .f-ln s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #foldBox .f-res button{flex:none;min-height:0;padding:9px 4px;margin:-9px -4px;text-decoration:underline;font:600 17px/1 Caveat,cursive;color:var(--pencil)}
 #foldBox .f-res button{border:0;background:none}
-#foldBox .f-bar{position:sticky;top:var(--ftop,60px);z-index:4;background:var(--bg);padding:8px 0;display:flex;gap:6px;overflow-x:auto}
-#foldBox .f-bar button{flex:1 0 36px;min-height:40px;padding:0;background:var(--soft);font-weight:500;font-size:17px}
+/* accents: loose paper keys with no backing strip; they sit just above the on-screen keyboard while it is open (foBar) */
+#foldBox .f-bar{position:sticky;top:var(--ftop,60px);z-index:4;padding:8px 0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;pointer-events:none}
+#foldBox .f-bar::-webkit-scrollbar{display:none}
+#foldBox .f-bar button{pointer-events:auto;flex:1 0 36px;min-height:40px;padding:0;background:#fffdf3;color:#1c2340;border:1px solid #cfc9b4;box-shadow:0 1px 4px #0003;font-weight:500;font-size:18px}
+#foldBox .f-bar button:active{background:#ece7d2}
+#foldBox.f-kb .f-bar{position:fixed;z-index:7}
+#foldBox.f-kb .f-sheet{margin-top:70px}
 #foldBox .f-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 12px}
 #foldBox .f-steps i{height:4px;border-radius:4px;background:var(--line)}#foldBox .f-steps i.d{background:var(--blue)}
 #foldBox .f-miss{border-top:1px solid var(--line);padding:10px 0;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:2px 12px}#foldBox .f-miss>span:last-child{grid-column:1/-1}
@@ -811,7 +816,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
         <div class="grid2" style="margin-top:8px"><button class="btn" style="margin:0;background:var(--hot);border-color:var(--hot)" data-act="do-import">Replace</button><button class="ghost" data-act="cancel-import">Cancel</button></div>
       </div>
     </div>
-    <p class="small muted" style="margin:16px 0">Excelsior · v5.15.0 · Sarò il migliore</p>
+    <p class="small muted" style="margin:16px 0">Excelsior · v5.15.1 · Sarò il migliore</p>
   </div>
 </section>
 </main>
@@ -2058,6 +2063,18 @@ document.addEventListener('input',e=>{const i=e.target.dataset&&e.target.dataset
 document.addEventListener('keydown',e=>{const t=e.target,d=t.dataset||{};
   if(e.key==='Enter'&&d.fo!=null&&!e.isComposing){e.preventDefault();const n=$('#fo'+(+d.fo+1));if(n)n.focus();else t.blur()}
   if((e.key===' '||e.key==='Enter')&&d.peek!=null){e.preventDefault();if(!e.repeat)foOpen(+d.peek)}});
+// iOS slides the page up under the keyboard, which carried the sticky accents off screen. While it is open, pin them above the keyboard and keep the current line clear of them.
+function foBar(){const box=$('#foldBox'),bar=box&&box.querySelector('.f-bar'),vv=window.visualViewport,i=document.activeElement;if(!box)return;
+  const on=!!(bar&&vv&&i&&i.dataset&&i.dataset.fo!=null&&vv.scale<1.05&&document.documentElement.clientHeight-vv.height>120);
+  box.classList.toggle('f-kb',on);if(!bar){box.style.paddingBottom='';return}
+  if(!on){bar.style.top=bar.style.left=bar.style.width=box.style.paddingBottom='';return}
+  const b=box.getBoundingClientRect();bar.style.left=b.left+'px';bar.style.width=b.width+'px';bar.style.top=Math.round(vv.offsetTop+vv.height-bar.offsetHeight)+'px';
+  box.style.paddingBottom=Math.max(0,document.documentElement.clientHeight-vv.height)+'px'} // room to scroll the last word above the keys
+function foSee(){foBar();const box=$('#foldBox');if(!box||!box.classList.contains('f-kb'))return;const i=document.activeElement.getBoundingClientRect(),lo=Math.max(visualViewport.offsetTop,foTopH())+6,hi=parseFloat(box.querySelector('.f-bar').style.top)-4;
+  if(i.bottom>hi)window.scrollBy(0,i.bottom-hi);else if(i.top<lo)window.scrollBy(0,i.top-lo)}
+if(window.visualViewport){visualViewport.addEventListener('resize',()=>{foBar();setTimeout(foSee,60)});visualViewport.addEventListener('scroll',foBar)}
+document.addEventListener('focusin',e=>{if(e.target.dataset&&e.target.dataset.fo!=null)setTimeout(foSee,60)});
+document.addEventListener('focusout',()=>setTimeout(foBar,60));
 // Peek: a short hold unfolds the answer; letting go or scrolling closes it
 let foTm=0,foOp=null;
 function foOpen(i){foShut();const f=+FS.step[1],r=FS.rows[i],p=$('#fp'+i);if(!p)return;foOp=p;p.textContent=f?r.b:r.f;p.classList.add('f-op');r.p[f]=1;foSave();$(`[data-peek="${i}"]`).classList.add('f-pk')}
