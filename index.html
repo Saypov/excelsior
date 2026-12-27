@@ -187,87 +187,119 @@ button{font:600 15px Inter,sans-serif;min-height:44px;border-radius:10px;border:
 .rate button span{display:block;font-size:12px;font-weight:400;color:var(--muted)}
 /* Lingue → Fold (v5.15.0) */
 /* sheet: a squared page torn out of a ring notebook; paper stays paper in dark mode */
-#foldBox .f-sheet{--pap:#f8f6e9;--pen:#1c2340;--pencil:#5d5d62;--red:#c3221b;--h:62px;--q:calc(var(--h)/3);color-scheme:light;color:var(--pen);margin:14px -6px 0;font-family:Caveat,"Bradley Hand",cursive;filter:drop-shadow(0 1px 1px #0005) drop-shadow(0 9px 12px #0004)}
-#foldBox .f-win{overflow:clip}
-#foldBox .f-track{display:flex;perspective:1100px;transition:transform .75s cubic-bezier(.45,.05,.25,1)}
-#foldBox .f-col{flex:0 0 50%;position:relative;z-index:2;padding:var(--q) 0 14px;background:
+:is(#foldBox,#trBox) .f-sheet{--pap:#f8f6e9;--pen:#1c2340;--pencil:#5d5d62;--red:#c3221b;--h:62px;--q:calc(var(--h)/3);color-scheme:light;color:var(--pen);margin:14px -6px 0;font-family:Caveat,"Bradley Hand",cursive;filter:drop-shadow(0 1px 1px #0005) drop-shadow(0 9px 12px #0004)}
+:is(#foldBox,#trBox) .f-win{overflow:clip}
+:is(#foldBox,#trBox) .f-track{display:flex;perspective:1100px;transition:transform .75s cubic-bezier(.45,.05,.25,1)}
+:is(#foldBox,#trBox) .f-col{flex:0 0 50%;position:relative;z-index:2;padding:var(--q) 0 14px;background:
  linear-gradient(#fffef9,#fffef900 16px),
  linear-gradient(90deg,#0000 calc(100% - 1px),#a9b6c266 0) 0 0/calc(100%/8) 100%,
  linear-gradient(#0000 calc(100% - 1px),#a9b6c266 0) 0 0/100% var(--q),var(--pap)}
-#foldBox .f-col::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#5a4a2a26,#0000 9px calc(100% - 7px),#5a4a2a18)}
-#foldBox .f-col.k0::after{background:linear-gradient(90deg,#0000 calc(100% - 7px),#5a4a2a18)}
-#foldBox .f-col.f-flap{transform-origin:100% 50%;transition:transform .75s cubic-bezier(.45,.05,.25,1),filter .75s;z-index:1}
-#foldBox .f-track.f-go{transform:translateX(-50%)}
-#foldBox .f-track.f-go .f-flap{transform:rotateY(-178deg);filter:brightness(.6)}
-#foldBox .f-hd,#foldBox .f-cell{display:flex;align-items:center;padding:0 10px 0 14px}
-#foldBox .f-hd{height:calc(var(--q)*2);font-size:23px;font-weight:700}
-#foldBox .f-hd span{border-bottom:2px solid var(--pen);border-radius:50% 40%/3px;line-height:1;padding:0 8px 2px 2px;transform:rotate(-1.2deg)}
-#foldBox .f-cell{height:var(--h);font-size:24px;line-height:.95;font-weight:600;overflow-wrap:anywhere;position:relative}
-#foldBox .f-cell.f-lg{font-size:21px}
-#foldBox button.f-cell{width:100%;border:0;border-radius:0;background:none;color:inherit;font-family:inherit;text-align:left;justify-content:space-between;gap:6px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y}
-#foldBox button.f-cell.f-pk::after{content:"peeked";flex:none;margin-right:-4px;font-size:16px;font-weight:500;color:var(--pencil);transform:rotate(-7deg)}
-#foldBox button.f-cell:active{background:#5a4a2a14}
-#foldBox .f-blank{padding:0}
-#foldBox .f-blank input{width:100%;height:100%;border:0;background:none;color:#1b3fa8;font:600 24px Caveat,"Bradley Hand",cursive;padding:0 10px 0 14px;border-radius:0;caret-color:#1b3fa8}
-#foldBox .f-blank input:focus{outline:0;background:linear-gradient(#1b3fa8,#1b3fa8) 14px calc(100% - 13px)/calc(100% - 28px) 2px no-repeat,#1b3fa80d}
-#foldBox .f-peek{position:absolute;inset:0;background:linear-gradient(90deg,#5a4a2a33,#0000 12px),#efecdb;display:flex;align-items:center;padding:0 10px 0 14px;transform-origin:0 50%;transform:perspective(600px) rotateY(-92deg);visibility:hidden;transition:transform .22s ease-out,visibility 0s .22s;z-index:3;box-shadow:2px 2px 6px #0004}
-#foldBox .f-peek.f-op{transform:none;visibility:visible;transition:transform .22s ease-out}
-#foldBox .f-res{flex-direction:column;align-items:flex-start;justify-content:center}
-#foldBox .f-res b{font-weight:600;line-height:.95}#foldBox .f-res .good{color:#1b3fa8}#foldBox .f-res .good i{color:var(--red);font-style:normal;font-weight:700}
-#foldBox .f-res b:not(.good){color:var(--red)}
-#foldBox .f-res s{font-size:19px;line-height:.95;color:#1b3fa8;text-decoration-color:var(--red);text-decoration-thickness:2px}
-#foldBox .f-res u{text-decoration-color:var(--red)!important;text-decoration-thickness:2px;text-underline-offset:2px;color:inherit!important}
-#foldBox .f-res .small{font-size:17px;line-height:.95;color:var(--pencil)}
-#foldBox .f-ln{display:flex;width:100%;justify-content:space-between;align-items:center;gap:6px}#foldBox .f-ln s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#foldBox .f-res button{flex:none;min-height:0;padding:9px 4px;margin:-9px -4px;text-decoration:underline;font:600 17px/1 Caveat,cursive;color:var(--pencil)}
-#foldBox .f-res button{border:0;background:none}
+:is(#foldBox,#trBox) .f-col::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#5a4a2a26,#0000 9px calc(100% - 7px),#5a4a2a18)}
+:is(#foldBox,#trBox) .f-col.k0::after{background:linear-gradient(90deg,#0000 calc(100% - 7px),#5a4a2a18)}
+:is(#foldBox,#trBox) .f-col.f-flap{transform-origin:100% 50%;transition:transform .75s cubic-bezier(.45,.05,.25,1),filter .75s;z-index:1}
+:is(#foldBox,#trBox) .f-track.f-go{transform:translateX(-50%)}
+:is(#foldBox,#trBox) .f-track.f-go .f-flap{transform:rotateY(-178deg);filter:brightness(.6)}
+:is(#foldBox,#trBox) .f-hd,:is(#foldBox,#trBox) .f-cell{display:flex;align-items:center;padding:0 10px 0 14px}
+:is(#foldBox,#trBox) .f-hd{height:calc(var(--q)*2);font-size:23px;font-weight:700}
+:is(#foldBox,#trBox) .f-hd span{border-bottom:2px solid var(--pen);border-radius:50% 40%/3px;line-height:1;padding:0 8px 2px 2px;transform:rotate(-1.2deg)}
+:is(#foldBox,#trBox) .f-cell{height:var(--h);font-size:24px;line-height:.95;font-weight:600;overflow-wrap:anywhere;position:relative}
+:is(#foldBox,#trBox) .f-cell.f-lg{font-size:21px}
+:is(#foldBox,#trBox) button.f-cell{width:100%;border:0;border-radius:0;background:none;color:inherit;font-family:inherit;text-align:left;justify-content:space-between;gap:6px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y}
+:is(#foldBox,#trBox) button.f-cell.f-pk::after{content:"peeked";flex:none;margin-right:-4px;font-size:16px;font-weight:500;color:var(--pencil);transform:rotate(-7deg)}
+:is(#foldBox,#trBox) button.f-cell:active{background:#5a4a2a14}
+:is(#foldBox,#trBox) .f-blank{padding:0}
+:is(#foldBox,#trBox) .f-blank input{width:100%;height:100%;border:0;background:none;color:#1b3fa8;font:600 24px Caveat,"Bradley Hand",cursive;padding:0 10px 0 14px;border-radius:0;caret-color:#1b3fa8}
+:is(#foldBox,#trBox) .f-blank input:focus{outline:0;background:linear-gradient(#1b3fa8,#1b3fa8) 14px calc(100% - 13px)/calc(100% - 28px) 2px no-repeat,#1b3fa80d}
+:is(#foldBox,#trBox) .f-peek{position:absolute;inset:0;background:linear-gradient(90deg,#5a4a2a33,#0000 12px),#efecdb;display:flex;align-items:center;padding:0 10px 0 14px;transform-origin:0 50%;transform:perspective(600px) rotateY(-92deg);visibility:hidden;transition:transform .22s ease-out,visibility 0s .22s;z-index:3;box-shadow:2px 2px 6px #0004}
+:is(#foldBox,#trBox) .f-peek.f-op{transform:none;visibility:visible;transition:transform .22s ease-out}
+:is(#foldBox,#trBox) .f-res{flex-direction:column;align-items:flex-start;justify-content:center}
+:is(#foldBox,#trBox) .f-res b{font-weight:600;line-height:.95}:is(#foldBox,#trBox) .f-res .good{color:#1b3fa8}:is(#foldBox,#trBox) .f-res .good i{color:var(--red);font-style:normal;font-weight:700}
+:is(#foldBox,#trBox) .f-res b:not(.good){color:var(--red)}
+:is(#foldBox,#trBox) .f-res s{font-size:19px;line-height:.95;color:#1b3fa8;text-decoration-color:var(--red);text-decoration-thickness:2px}
+:is(#foldBox,#trBox) .f-res u{text-decoration-color:var(--red)!important;text-decoration-thickness:2px;text-underline-offset:2px;color:inherit!important}
+:is(#foldBox,#trBox) .f-res .small{font-size:17px;line-height:.95;color:var(--pencil)}
+:is(#foldBox,#trBox) .f-ln{display:flex;width:100%;justify-content:space-between;align-items:center;gap:6px}:is(#foldBox,#trBox) .f-ln s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:is(#foldBox,#trBox) .f-res button{flex:none;min-height:0;padding:9px 4px;margin:-9px -4px;text-decoration:underline;font:600 17px/1 Caveat,cursive;color:var(--pencil)}
+:is(#foldBox,#trBox) .f-res button{border:0;background:none}
 /* accents: loose paper keys with no backing strip; they sit just above the on-screen keyboard while it is open (foBar) */
-#foldBox .f-bar{position:sticky;top:var(--ftop,60px);z-index:4;padding:8px 0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;pointer-events:none}
-#foldBox .f-bar::-webkit-scrollbar{display:none}
-#foldBox .f-bar button{pointer-events:auto;flex:1 0 36px;min-height:40px;padding:0;background:#fffdf3;color:#1c2340;border:1px solid #cfc9b4;box-shadow:0 1px 4px #0003;font-weight:500;font-size:18px}
-#foldBox .f-bar button:active{background:#ece7d2}
-#foldBox.f-kb .f-bar{position:fixed;z-index:7}
-#foldBox.f-kb .f-sheet{margin-top:70px}
+:is(#foldBox,#trBox) .f-bar{position:sticky;top:var(--ftop,60px);z-index:4;padding:8px 0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;pointer-events:none}
+:is(#foldBox,#trBox) .f-bar::-webkit-scrollbar{display:none}
+:is(#foldBox,#trBox) .f-bar button{pointer-events:auto;flex:1 0 36px;min-height:40px;padding:0;background:#fffdf3;color:#1c2340;border:1px solid #cfc9b4;box-shadow:0 1px 4px #0003;font-weight:500;font-size:18px}
+:is(#foldBox,#trBox) .f-bar button:active{background:#ece7d2}
+:is(#foldBox,#trBox).f-kb .f-bar{position:fixed;z-index:7}
+:is(#foldBox,#trBox).f-kb .f-sheet{margin-top:70px}
 /* second paper (v5.16.0): a white hand-drawn ring pad on black, glowing yellow headings, random dust inside (foDust) */
-#foldBox .f-draw{display:none}
-#foldBox .f-pap{flex:none;width:44px;min-height:44px;padding:0;border:0;background:none;display:grid;place-items:center}
-#foldBox .f-pap i,#foldBox .f-sw{width:22px;height:26px;border-radius:3px;border:1.5px solid #8b93a6;background:#0a0a0a;box-shadow:inset 0 5px 0 #f5e15a}
-#foldBox.f-night .f-pap i,#foldBox .f-sw.sq{background:linear-gradient(90deg,#0000 6px,#a9b6c2 0) 0 0/7px 100%,linear-gradient(#0000 6px,#a9b6c2 0) 0 0/100% 7px,#f8f6e9;box-shadow:none}
-#foldBox .f-sw{display:inline-block;width:16px;height:19px;vertical-align:-4px;margin-right:8px}
-#foldBox.f-night .f-sheet{--pen:#f7f7f5;--pencil:#b9b7ae;--red:#ff7f70;--yel:#f5e15a;color-scheme:dark;position:relative;isolation:isolate;background:#000;border-radius:12px;margin:14px -10px 0;padding:36px 9px 24px 19px;filter:none;font-family:Rubik,system-ui,sans-serif}
-#foldBox.f-night.f-kb .f-sheet{margin-top:70px}
-#foldBox.f-night .f-draw{display:block;position:absolute;z-index:6;pointer-events:none;overflow:visible;fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round}
-#foldBox .f-draw path{vector-effect:non-scaling-stroke}
-#foldBox .f-d1{left:19px;top:36px;width:calc(100% - 28px);height:calc(100% - 60px);stroke-width:4.5}
-#foldBox .f-d2{left:8px;top:36px;width:11px;height:calc(100% - 48px);stroke-width:3.5}
-#foldBox .f-d3{left:8px;bottom:12px;width:calc(100% - 17px);height:12px;stroke-width:3.5}
-#foldBox.f-night .f-rings{display:flex;justify-content:space-around;left:19px;right:9px;top:8px}
-#foldBox .f-rings svg{width:40px;height:52px;overflow:visible;flex:none}
-#foldBox.f-night .f-win{background:#050505}
-#foldBox.f-night .f-col{clip-path:none;padding:30px 0 12px;background:var(--dust,none) 0 0/620px 900px,#070607}
-#foldBox.f-night .k1{background-position:-290px -210px}#foldBox.f-night .k2{background-position:-120px -480px}#foldBox.f-night .k3{background-position:-400px -90px}
-#foldBox.f-night .f-col::after,#foldBox.f-night .f-col.k0::after{background:none;border-left:1.5px dashed #ffffff3d}
-#foldBox.f-night .f-col:first-child::after{border:0}
-#foldBox.f-night .f-flap::after{border:0;box-shadow:inset 3px 0 0 #fff}
-#foldBox.f-night .f-hd{height:46px;padding:0 12px;justify-content:center;font-size:20px;font-weight:800;text-transform:uppercase;letter-spacing:.02em;color:var(--yel);text-shadow:0 0 14px #f5e15a99,0 0 4px #f5e15a55}
-#foldBox.f-night .f-hd span{transform:none;border-bottom:2px solid #fff;border-radius:40% 60%/3px;padding:0 0 7px;width:88%;text-align:center}
-#foldBox.f-night .f-cell{font-size:17px;line-height:1.15;font-weight:500}
-#foldBox.f-night .f-cell.f-lg{font-size:15px}
-#foldBox.f-night .f-cell::before{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,#fff0,#ffffff24 12% 80%,#fff0)}
-#foldBox.f-night button.f-cell.f-pk::after{font-size:13px;transform:none;margin:0}
-#foldBox.f-night button.f-cell:active{background:#ffffff14}
-#foldBox.f-night .f-blank input{color:var(--yel);caret-color:var(--yel);font:600 17px Rubik,system-ui,sans-serif}
-#foldBox.f-night .f-blank input:focus{background:linear-gradient(#f5e15a,#f5e15a) 14px calc(100% - 13px)/calc(100% - 28px) 2px no-repeat,#f5e15a12}
-#foldBox.f-night .f-peek{background:#1b1a16;box-shadow:inset 0 0 0 1.5px #fff}
-#foldBox.f-night .f-res b{line-height:1.12}#foldBox.f-night .f-res .good{color:var(--yel)}#foldBox.f-night .f-res .good i{color:#fff}
-#foldBox.f-night .f-res s{font-size:14px;line-height:1.2;color:#d8d5c4}
-#foldBox.f-night .f-res .small{font-size:13px;line-height:1.2}
-#foldBox.f-night .f-res button{font:500 13px/1 Rubik,system-ui,sans-serif}
-#foldBox.f-night .f-bar button{background:#0b0b0b;color:#fff;border:2px solid #f7f7f5;font-family:Rubik,system-ui,sans-serif}
-#foldBox.f-night .f-bar button:active{background:#f5e15a;color:#111}
-#foldBox .f-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 12px}
-#foldBox .f-steps i{height:4px;border-radius:4px;background:var(--line)}#foldBox .f-steps i.d{background:var(--blue)}
-#foldBox .f-miss{border-top:1px solid var(--line);padding:10px 0;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:2px 12px}#foldBox .f-miss>span:last-child{grid-column:1/-1}
+:is(#foldBox,#trBox) .f-draw{display:none}
+:is(#foldBox,#trBox) .f-pap{flex:none;width:44px;min-height:44px;padding:0;border:0;background:none;display:grid;place-items:center}
+:is(#foldBox,#trBox) .f-pap i,:is(#foldBox,#trBox) .f-sw{width:22px;height:26px;border-radius:3px;border:1.5px solid #8b93a6;background:#0a0a0a;box-shadow:inset 0 5px 0 #f5e15a}
+:is(#foldBox,#trBox).f-night .f-pap i,:is(#foldBox,#trBox) .f-sw.sq{background:linear-gradient(90deg,#0000 6px,#a9b6c2 0) 0 0/7px 100%,linear-gradient(#0000 6px,#a9b6c2 0) 0 0/100% 7px,#f8f6e9;box-shadow:none}
+:is(#foldBox,#trBox) .f-sw{display:inline-block;width:16px;height:19px;vertical-align:-4px;margin-right:8px}
+:is(#foldBox,#trBox).f-night .f-sheet{--pen:#f7f7f5;--pencil:#b9b7ae;--red:#ff7f70;--yel:#f5e15a;color-scheme:dark;position:relative;isolation:isolate;background:#000;border-radius:12px;margin:14px -10px 0;padding:36px 9px 24px 19px;filter:none;font-family:Rubik,system-ui,sans-serif}
+:is(#foldBox,#trBox).f-night.f-kb .f-sheet{margin-top:70px}
+:is(#foldBox,#trBox).f-night .f-draw{display:block;position:absolute;z-index:6;pointer-events:none;overflow:visible;fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round}
+:is(#foldBox,#trBox) .f-draw path{vector-effect:non-scaling-stroke}
+:is(#foldBox,#trBox) .f-d1{left:19px;top:36px;width:calc(100% - 28px);height:calc(100% - 60px);stroke-width:4.5}
+:is(#foldBox,#trBox) .f-d2{left:8px;top:36px;width:11px;height:calc(100% - 48px);stroke-width:3.5}
+:is(#foldBox,#trBox) .f-d3{left:8px;bottom:12px;width:calc(100% - 17px);height:12px;stroke-width:3.5}
+:is(#foldBox,#trBox).f-night .f-rings{display:flex;justify-content:space-around;left:19px;right:9px;top:8px}
+:is(#foldBox,#trBox) .f-rings svg{width:40px;height:52px;overflow:visible;flex:none}
+:is(#foldBox,#trBox).f-night .f-win{background:#050505}
+:is(#foldBox,#trBox).f-night .f-col{clip-path:none;padding:30px 0 12px;background:var(--dust,none) 0 0/620px 900px,#070607}
+:is(#foldBox,#trBox).f-night .k1{background-position:-290px -210px}:is(#foldBox,#trBox).f-night .k2{background-position:-120px -480px}:is(#foldBox,#trBox).f-night .k3{background-position:-400px -90px}
+:is(#foldBox,#trBox).f-night .f-col::after,:is(#foldBox,#trBox).f-night .f-col.k0::after{background:none;border-left:1.5px dashed #ffffff3d}
+:is(#foldBox,#trBox).f-night .f-col:first-child::after{border:0}
+:is(#foldBox,#trBox).f-night .f-flap::after{border:0;box-shadow:inset 3px 0 0 #fff}
+:is(#foldBox,#trBox).f-night .f-hd{height:46px;padding:0 12px;justify-content:center;font-size:20px;font-weight:800;text-transform:uppercase;letter-spacing:.02em;color:var(--yel);text-shadow:0 0 14px #f5e15a99,0 0 4px #f5e15a55}
+:is(#foldBox,#trBox).f-night .f-hd span{transform:none;border-bottom:2px solid #fff;border-radius:40% 60%/3px;padding:0 0 7px;width:88%;text-align:center}
+:is(#foldBox,#trBox).f-night .f-cell{font-size:17px;line-height:1.15;font-weight:500}
+:is(#foldBox,#trBox).f-night .f-cell.f-lg{font-size:15px}
+:is(#foldBox,#trBox).f-night .f-cell::before{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,#fff0,#ffffff24 12% 80%,#fff0)}
+:is(#foldBox,#trBox).f-night button.f-cell.f-pk::after{font-size:13px;transform:none;margin:0}
+:is(#foldBox,#trBox).f-night button.f-cell:active{background:#ffffff14}
+:is(#foldBox,#trBox).f-night .f-blank input{color:var(--yel);caret-color:var(--yel);font:600 17px Rubik,system-ui,sans-serif}
+:is(#foldBox,#trBox).f-night .f-blank input:focus{background:linear-gradient(#f5e15a,#f5e15a) 14px calc(100% - 13px)/calc(100% - 28px) 2px no-repeat,#f5e15a12}
+:is(#foldBox,#trBox).f-night .f-peek{background:#1b1a16;box-shadow:inset 0 0 0 1.5px #fff}
+:is(#foldBox,#trBox).f-night .f-res b{line-height:1.12}:is(#foldBox,#trBox).f-night .f-res .good{color:var(--yel)}:is(#foldBox,#trBox).f-night .f-res .good i{color:#fff}
+:is(#foldBox,#trBox).f-night .f-res s{font-size:14px;line-height:1.2;color:#d8d5c4}
+:is(#foldBox,#trBox).f-night .f-res .small{font-size:13px;line-height:1.2}
+:is(#foldBox,#trBox).f-night .f-res button{font:500 13px/1 Rubik,system-ui,sans-serif}
+:is(#foldBox,#trBox).f-night .f-bar button{background:#0b0b0b;color:#fff;border:2px solid #f7f7f5;font-family:Rubik,system-ui,sans-serif}
+:is(#foldBox,#trBox).f-night .f-bar button:active{background:#f5e15a;color:#111}
+:is(#foldBox,#trBox) .f-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 12px}
+:is(#foldBox,#trBox) .f-steps i{height:4px;border-radius:4px;background:var(--line)}:is(#foldBox,#trBox) .f-steps i.d{background:var(--blue)}
+:is(#foldBox,#trBox) .f-miss{border-top:1px solid var(--line);padding:10px 0;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:2px 12px}:is(#foldBox,#trBox) .f-miss>span:last-child{grid-column:1/-1}
+/* Lingue → Translate (v5.17.0): English text beside a sheet you write on with the Apple Pencil */
+.lm5{grid-template-columns:repeat(6,minmax(0,1fr))!important;margin-top:14px}.lm5 button{grid-column:span 2}.lm5 button:nth-child(n+4){grid-column:span 3}
+#areaLingue.transing>:not(#trBox){display:none!important}
+#areaLingue.transing #trBox{--w:min(100vw - 36px,1120px);width:var(--w);margin-left:calc((100% - var(--w))/2);padding-top:12px}
+#trBox .t-top{max-width:564px;margin:0 auto}
+#trBox .t-grid{display:grid;gap:4px 34px}
+@media(min-width:940px){#trBox .t-grid{grid-template-columns:minmax(0,32fr) minmax(0,68fr)}#trBox .t-text{position:sticky;top:calc(var(--ftop,60px) + 8px);align-self:start;max-height:calc(100dvh - 190px);overflow-y:auto}}
+#trBox .t-text ol{margin:10px 0 0;padding:0;list-style:none;counter-reset:n}
+#trBox .t-text li{counter-increment:n;position:relative;padding:7px 0 7px 26px;font-size:17px;line-height:1.4}
+#trBox .t-text li::before{content:counter(n);position:absolute;left:0;color:var(--muted);font-size:14px;top:9px}
+#trBox .t-text li+li{border-top:1px solid var(--line)}
+#trBox .t-en{color:var(--muted);font-size:14px}
+#trBox .t-m{font-weight:600}#trBox .t-m .spk{margin-left:4px}
+#trBox .t-mark{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+#trBox .t-mark button{font-size:14px;font-weight:500;padding:0 4px;background:var(--soft)}
+#trBox .t-mark .on{color:#fff!important;border-color:#0000}#trBox .t-mark .m2.on{background:#0a7a40}#trBox .t-mark .m1.on{background:#9a5b00}#trBox .t-mark .m0.on{background:#c3221b}
+#trBox .t-bar{position:sticky;top:var(--ftop,60px);z-index:4;display:flex;gap:6px;padding:8px 0;pointer-events:none}
+#trBox .t-bar button{pointer-events:auto;flex:1 1 0;min-width:0;height:44px;padding:0;display:grid;place-items:center;background:var(--bg);box-shadow:0 1px 4px #0003}
+#trBox .t-bar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#trBox .t-bar span{font-size:14px;font-weight:500}#trBox .t-bar button:has(span){display:flex;align-items:center;justify-content:center;gap:8px}
+#trBox .t-chk textarea{min-height:0}@media(max-width:939px){#trBox .t-chk>div:last-child{order:-1;margin-bottom:12px}}
+#trBox .t-bar .on{background:var(--ink);color:var(--bg);border-color:var(--ink)}#trBox .t-bar button:disabled{opacity:.35}
+#trBox .t-bar .t-red.on{background:#c3221b;border-color:#c3221b;color:#fff}
+#trBox .f-sheet{margin-top:2px}
+#trBox .t-page{flex:0 0 100%;--c:calc(var(--u,.6px)*30);padding:0;height:calc(var(--u,.6px)*var(--ph,900));min-height:300px;background:linear-gradient(#fffef9,#fffef900 16px),linear-gradient(90deg,#0000 calc(100% - 1px),#a9b6c266 0) 0 0/var(--c) 100%,linear-gradient(#0000 calc(100% - 1px),#a9b6c266 0) 0 0/100% var(--c),var(--pap)}
+#trBox.f-night .f-col.t-page{padding:0;background:linear-gradient(#0000 calc(100% - 1px),#ffffff1c 0) 0 0/100% calc(var(--c)*2),var(--dust,none) 0 0/620px 900px,#070607}
+#trBox .t-page.t-type{height:auto;--c:21px}
+#trBox canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;touch-action:pan-y pinch-zoom;cursor:crosshair}
+#trBox textarea{display:block;width:100%;min-height:420px;border:0;border-radius:0;background:none!important;color:#1b3fa8;font:600 25px/42px Caveat,"Bradley Hand",cursive;padding:42px 22px 42px;resize:none;overflow:hidden}
+#trBox textarea:focus{outline:0}#trBox.f-night textarea{color:var(--yel);font:500 18px/42px Rubik,system-ui,sans-serif}
+#trBox .t-ink{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#trBox .t-list button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;margin-top:6px;text-align:left;font-weight:500;background:var(--bg)}
 #areaLingue.folding #foldBox{padding-top:12px}
 #areaLingue.folding>:not(#foldBox){display:none!important}
 @media (prefers-reduced-motion:reduce){#foldBox .f-track,#foldBox .f-flap,#foldBox .f-peek{transition:none!important}}
@@ -697,10 +729,11 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
       <div><b id="lTotal">0</b><span>words</span></div>
       <div><b id="lStreak">0</b><span id="lStreakL">day streak</span></div>
     </div>
-    <div class="subtabs" style="grid-template-columns:1fr 1fr;margin-top:14px" role="tablist">
+    <div class="subtabs lm5" role="tablist">
       <button data-act="lmode" data-v="flash" role="tab">Flashcards</button>
       <button data-act="lmode" data-v="write" role="tab">Write test</button>
       <button data-act="lmode" data-v="fold" role="tab">Fold</button>
+      <button data-act="lmode" data-v="trans" role="tab">Translate</button>
       <button data-act="lmode" data-v="gram" role="tab">Grammar</button>
     </div>
     <div id="packWrap" style="margin-bottom:12px"><label for="lPack">Words to practise</label><select id="lPack"></select></div>
@@ -708,6 +741,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
     <div id="writeBox" hidden></div>
     <div id="gramBox" hidden></div>
     <div id="foldBox" hidden></div>
+    <div id="trBox" hidden></div>
     <div id="dirWrap"><label for="lDir">Practice direction</label>
     <select id="lDir"><option value="f">Foreign word → English</option><option value="b">English → foreign word</option></select></div>
 
@@ -853,7 +887,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
         <div class="grid2" style="margin-top:8px"><button class="btn" style="margin:0;background:var(--hot);border-color:var(--hot)" data-act="do-import">Replace</button><button class="ghost" data-act="cancel-import">Cancel</button></div>
       </div>
     </div>
-    <p class="small muted" style="margin:16px 0">Excelsior · v5.16.0 · Sarò il migliore</p>
+    <p class="small muted" style="margin:16px 0">Excelsior · v5.17.0 · Sarò il migliore</p>
   </div>
 </section>
 </main>
@@ -1704,8 +1738,8 @@ function renderLang(){
   $('#packBox').innerHTML=(missing?`<button class="ghost" style="width:100%;margin-bottom:10px" data-act="add-pack">Add ${LN[lang]} starter pack · ${missing} words</button>`:'')+XPACKS[lang].map(x=>{const m=x.w.filter(p=>!have.has(p[0].toLowerCase())).length;return m?`<button class="ghost" style="width:100%;margin-bottom:10px" data-act="add-xpack" data-v="${x.id}">Add ${esc(x.name)} pack · ${m} words</button>`:''}).join('');
   $('#wlSum').textContent='Your '+LN[lang]+' words ('+mine.length+')';
   document.querySelectorAll('[data-act=lmode]').forEach(b=>{b.classList.toggle('on',b.dataset.v===lmode);b.setAttribute('aria-selected',b.dataset.v===lmode)});
-  $('#review').hidden=lmode!=='flash';$('#dirWrap').hidden=lmode!=='flash';$('#writeBox').hidden=lmode!=='write';$('#gramBox').hidden=lmode!=='gram';$('#foldBox').hidden=lmode!=='fold';$('#areaLingue').classList.toggle('folding',lmode==='fold'&&FS.step!=='setup');if(lmode==='gram')$('#packWrap').hidden=true;
-  renderPackSel();renderReview();renderWords();if(lmode==='fold')renderFold();if(lmode==='write'&&!(document.activeElement&&document.activeElement.id==='wIn'))renderWrite();if(lmode==='gram'&&!(document.activeElement&&/^g(In|Verb|Tense)$/.test(document.activeElement.id)))renderGram();
+  $('#review').hidden=lmode!=='flash';$('#dirWrap').hidden=lmode!=='flash';$('#writeBox').hidden=lmode!=='write';$('#gramBox').hidden=lmode!=='gram';$('#foldBox').hidden=lmode!=='fold';$('#trBox').hidden=lmode!=='trans';$('#areaLingue').classList.toggle('transing',lmode==='trans'&&TR.step!=='setup');if(lmode==='trans')$('#packWrap').hidden=true;$('#areaLingue').classList.toggle('folding',lmode==='fold'&&FS.step!=='setup');if(lmode==='gram')$('#packWrap').hidden=true;
+  renderPackSel();renderReview();renderWords();if(lmode==='fold')renderFold();if(lmode==='trans'){$('#packWrap').hidden=true;renderTr()}if(lmode==='write'&&!(document.activeElement&&document.activeElement.id==='wIn'))renderWrite();if(lmode==='gram'&&!(document.activeElement&&/^g(In|Verb|Tense)$/.test(document.activeElement.id)))renderGram();
   const all=dueCards('it').length+dueCards('fr').length,si=streak('it'),sf=streak('fr'),st=si||sf?' · streaks IT '+si+' · FR '+sf:'';
   $('#langToday').textContent=(S.cards.length?(all?all+' card'+(all>1?'s':'')+' due today':'All caught up today'):'Italian & French flashcards')+st;
 }
@@ -2004,17 +2038,17 @@ function gradeMean(input,target){
   return best}
 // torn edge: ripped ring holes along the top, a slightly uneven cut elsewhere
 {let sd=7;const R=(a,b)=>{sd=(sd*16807)%2147483647;return +(a+(b-a)*sd/2147483647).toFixed(1)};let css='';
-for(let k=0;k<4;k++){const p=[],H=8,w=100/H;
+for(let k=0;k<5;k++){const p=[],H=k===4?20:8,w=100/H;
   for(let h=0;h<H;h++){const x=h*w,c=x+w/2,open=R(0,1)>.25,d=R(11,14);
     p.push([x,R(3,7)],[x+w*R(.1,.18),R(1,6)],[c-w*.27,R(2,6)]);
     if(open)p.push([c-w*.2,7],[c-w*.27,d-3],[c-w*.14,d],[c+w*.1,d+.6],[c+w*.25,d-2.5],[c+w*.2,6.5]);
     else p.push([c-w*.1,R(6,9)],[c+w*.12,R(3,8)]);
     p.push([c+w*.29,R(1,6)],[x+w*.92,R(3,8)])}
   p.push([100,5]);let q=p.map(([x,y])=>x.toFixed(2)+'% '+y+'px');
-  if(k===3)for(let i=1;i<24;i++)q.push(`calc(100% - ${R(0,1.6)}px) ${i*4}%`);
+  if(k>2)for(let i=1;i<24;i++)q.push(`calc(100% - ${R(0,1.6)}px) ${i*4}%`);
   for(let i=20;i>=0;i--)q.push(i*5+'% '+`calc(100% - ${i%20?R(0,1.8):1}px)`);
-  if(k===0)for(let i=23;i>0;i--)q.push(`${R(0,1.6)}px ${i*4}%`);
-  css+=`#foldBox .k${k}{clip-path:polygon(${q.join(',')})}`}
+  if(k===0||k===4)for(let i=23;i>0;i--)q.push(`${R(0,1.6)}px ${i*4}%`);
+  css+=`:is(#foldBox,#trBox) .k${k}{clip-path:polygon(${q.join(',')})}`}
 const e=document.createElement('style');e.textContent=css;document.head.append(e)}
 const FKEY='excelsior-fold'; // the sheet in progress is kept on this device only; results go into S as usual
 let FS={size:10,step:'setup'},foBusy=false,foSig='';
@@ -2029,7 +2063,7 @@ function foNew(rows){
 // Paper: '' = squared notebook page, 'night' = drawn ring pad on black. Per device, like the app themes.
 let foPap='';try{foPap=localStorage.getItem('excelsior-fold-paper')||''}catch(e){}
 let foDustFor=null;
-function foPaper(){const box=$('#foldBox'),n=foPap==='night';box.classList.toggle('f-night',n);const k=FS.id||1;if(n&&FS.step!=='setup'&&foDustFor!==k){foDustFor=k;box.style.setProperty('--dust','url('+foDust(k)+')')}}
+function foPaper(){const n=foPap==='night';['#foldBox','#trBox'].forEach(q=>$(q).classList.toggle('f-night',n));const t=lmode==='trans',X=t?TR:FS,k=(t?'t':'f')+(X.id||1);if(n&&X.step!=='setup'&&foDustFor!==k){foDustFor=k;$(t?'#trBox':'#foldBox').style.setProperty('--dust','url('+foDust(X.id||1)+')')}}
 // Dust and scratches, different for every sheet: grain, specks, faint film lines and a few crumbling smudges
 function foDust(seed){let z=seed%2147483646+1;const R=(a,b)=>{z=(z*48271)%2147483647;return a+(b-a)*z/2147483647},W=620,H=900,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');if(!x)return '';
   x.fillStyle='#070607';x.fillRect(0,0,W,H);
@@ -2040,10 +2074,11 @@ function foDust(seed){let z=seed%2147483646+1;const R=(a,b)=>{z=(z*48271)%214748
     for(let i=0;i<n;i++){an+=R(-.22,.22);am=Math.max(.6,Math.min(8,am+R(-2.2,2.2)));px+=Math.cos(an)*4;py+=Math.sin(an)*4;if(R(0,1)<.42){am=R(.6,4);continue} // breaks off, then starts again thinner or thicker
       const o=R(.04,.3);for(let j=0;j<4+am;j++){x.fillStyle=`rgba(200,198,196,${R(.02,o)})`;x.beginPath();x.ellipse(px+R(-am,am),py+R(-4,4),R(.4,1+am*.35),R(.3,1.6),R(0,3),0,7);x.fill()}}}
   return c.toDataURL('image/jpeg',.85)}
-const foDraw=(()=>{let z=11;const R=(a,b)=>{z=(z*48271)%2147483647;return +(a+(b-a)*z/2147483647).toFixed(1)};
+const [foDraw,foDrawW]=(()=>{let z=11;const R=(a,b)=>{z=(z*48271)%2147483647;return +(a+(b-a)*z/2147483647).toFixed(1)};
   const ring=()=>{const t=R(0,5),l=R(1,5),w=R(35,39),h=R(43,46);return `<svg viewBox="0 0 40 52"><path stroke-width="3" d="M${l} 30C${l} ${R(8,13)} ${R(9,14)} ${t} ${R(22,26)} ${t}S${w} ${R(9,12)} ${w} ${R(15,19)}C${w} ${R(25,29)} ${R(27,31)} ${R(32,35)} 19 ${h-2}"/><ellipse cx="15" cy="${h}" rx="4.6" ry="5.4" stroke-width="3" fill="#070607"/></svg>`};
   const sv=(k,d)=>`<svg class="f-draw ${k}" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${d}"/></svg>`;
-  return sv('f-d1','M-.6 .1C30 -.25 70 .25 100.3 0C99.6 22 100.4 40 99.4 62S99.9 90 99 100C70 99.2 40 100.5 0 99.8C.6 78 -.6 60 .5 40S-.4 12 .2 0')+sv('f-d2','M100 0L8 1.4C-4 30 16 48 6 66S4 90 6 100L100 98.6')+sv('f-d3','M0 100C30 82 62 108 94 94L100 0')+`<div class="f-draw f-rings" aria-hidden="true">${Array.from({length:7},ring).join('')}</div>`})();
+  const lines=sv('f-d1','M-.6 .1C30 -.25 70 .25 100.3 0C99.6 22 100.4 40 99.4 62S99.9 90 99 100C70 99.2 40 100.5 0 99.8C.6 78 -.6 60 .5 40S-.4 12 .2 0')+sv('f-d2','M100 0L8 1.4C-4 30 16 48 6 66S4 90 6 100L100 98.6')+sv('f-d3','M0 100C30 82 62 108 94 94L100 0'),rings=n=>`<div class="f-draw f-rings" aria-hidden="true">${Array.from({length:n},ring).join('')}</div>`;
+  return [lines+rings(7),lines+rings(13)]})();
 const foPapBtn=()=>`<button type="button" class="f-pap" data-act="fo-pap" aria-label="Switch paper" title="Switch paper"><i></i></button>`;
 const foTopH=()=>{const t=document.querySelector('.top');return t?t.offsetHeight:0};
 function foGo(step){FS.step=step;foSave();renderLang();foScroll()}
@@ -2105,7 +2140,7 @@ function foFold(next){if(foBusy)return;foBusy=true;const id=FS.id,from=FS.step;
   setTimeout(()=>{const t=$('#foTrk');if(t)t.classList.add('f-go');setTimeout(()=>{foBusy=false;if(FS.id!==id||FS.step!==from)return;foGo(next);const i=$('#fo0');if(i)i.focus({preventScroll:true})},calm||!t?0:800)},up&&!calm?350:0)}
 function foAct(a,b){const v=b.dataset.v;
   if(foBusy)return;
-  if(a==='fo-pap'){foPap=v==null?(foPap?'':'night'):v;try{localStorage.setItem('excelsior-fold-paper',foPap)}catch(e){}if(FS.step==='setup')renderFold();else foPaper();return} // on a sheet only the look changes, so typing is kept
+  if(a==='fo-pap'){foPap=v==null?(foPap?'':'night'):v;try{localStorage.setItem('excelsior-fold-paper',foPap)}catch(e){}if(lmode==='trans'){if(TR.step==='setup')renderTr();else{foPaper();trPaint()}}else if(FS.step==='setup')renderFold();else foPaper();return} // on a sheet only the look changes, so typing is kept
   if(a==='fo-size'){FS.size=+v;foSave();renderFold()}
   else if(a==='fo-new'){if(FS.step==='res')lang=FS.sl;foNew()}
   else if(a==='fo-again')foNew(foWeak());
@@ -2141,6 +2176,137 @@ document.addEventListener('mousedown',e=>{if(e.target.closest&&e.target.closest(
 document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('[data-peek]');if(!b)return;clearTimeout(foTm);foTm=setTimeout(()=>foOpen(+b.dataset.peek),180)});
 ['pointerup','pointercancel','keyup','blur'].forEach(x=>window.addEventListener(x,foShut));
 document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('[data-peek]'))e.preventDefault()});
+
+/* ---------- Lingue: Translate mode (v5.17.0) — read the English, write the translation by hand with the Apple Pencil (or type), then compare and mark each sentence ---------- */
+// [id, title, [[English, Italian, French], …]]; ids: e = easy, m = medium, h = hard. All texts are original.
+const TRT=[
+["e1","Morning routine",[["I wake up at seven and drink a coffee.","Mi sveglio alle sette e bevo un caffè.","Je me réveille à sept heures et je bois un café."],["Then I take a shower and get dressed.","Poi faccio la doccia e mi vesto.","Ensuite, je prends une douche et je m'habille."],["I leave home at eight because the bus is always late.","Esco di casa alle otto perché l'autobus è sempre in ritardo.","Je pars de chez moi à huit heures parce que le bus est toujours en retard."],["In the evening I am tired but happy.","La sera sono stanco ma felice.","Le soir, je suis fatigué mais content."]]],
+["e2","At the market",[["On Saturdays I go to the market with my sister.","Il sabato vado al mercato con mia sorella.","Le samedi, je vais au marché avec ma sœur."],["We buy bread, cheese and a lot of fruit.","Compriamo il pane, il formaggio e molta frutta.","Nous achetons du pain, du fromage et beaucoup de fruits."],["The tomatoes are red and very good.","I pomodori sono rossi e molto buoni.","Les tomates sont rouges et très bonnes."],["How much does a kilo of apples cost?","Quanto costa un chilo di mele?","Combien coûte un kilo de pommes ?"]]],
+["e3","My flat",[["I live in a small flat near the university.","Abito in un piccolo appartamento vicino all'università.","J'habite dans un petit appartement près de l'université."],["There are a kitchen, a bathroom and two bedrooms.","Ci sono una cucina, un bagno e due camere da letto.","Il y a une cuisine, une salle de bains et deux chambres."],["My friend cooks well, but he never washes the dishes.","Il mio amico cucina bene, ma non lava mai i piatti.","Mon ami cuisine bien, mais il ne fait jamais la vaisselle."],["My room has a big window.","La mia camera ha una grande finestra.","Ma chambre a une grande fenêtre."]]],
+["e4","At the gym",[["I train three times a week.","Mi alleno tre volte alla settimana.","Je m'entraîne trois fois par semaine."],["Today I want to do ten pull-ups.","Oggi voglio fare dieci trazioni.","Aujourd'hui, je veux faire dix tractions."],["My friend is stronger than me.","Il mio amico è più forte di me.","Mon ami est plus fort que moi."],["After training we drink water and talk.","Dopo l'allenamento beviamo acqua e parliamo.","Après l'entraînement, nous buvons de l'eau et nous parlons."]]],
+["e5","In a café",[["Good morning, I would like a coffee and a croissant, please.","Buongiorno, vorrei un caffè e un cornetto, per favore.","Bonjour, je voudrais un café et un croissant, s'il vous plaît."],["Is this table free?","È libero questo tavolo?","Cette table est libre ?"],["We are waiting for a friend.","Stiamo aspettando un amico.","Nous attendons un ami."],["Can I pay by card?","Posso pagare con la carta?","Je peux payer par carte ?"]]],
+["e6","Bad weather",[["Today it is cold and it is raining.","Oggi fa freddo e piove.","Aujourd'hui, il fait froid et il pleut."],["I don't have an umbrella, so I'm staying at home.","Non ho l'ombrello, quindi resto a casa.","Je n'ai pas de parapluie, donc je reste à la maison."],["Tomorrow the weather will be better.","Domani il tempo sarà migliore.","Demain, le temps sera meilleur."],["I want to go to the park with my friends.","Voglio andare al parco con i miei amici.","Je veux aller au parc avec mes amis."]]],
+["e7","A big family",[["My family is big and very noisy.","La mia famiglia è grande e molto rumorosa.","Ma famille est grande et très bruyante."],["My brother is twenty years old and studies medicine.","Mio fratello ha vent'anni e studia medicina.","Mon frère a vingt ans et étudie la médecine."],["My grandparents live in the mountains.","I miei nonni vivono in montagna.","Mes grands-parents vivent à la montagne."],["In summer we always eat together in the garden.","D'estate mangiamo sempre insieme in giardino.","En été, nous mangeons toujours ensemble dans le jardin."]]],
+["e8","Asking the way",[["Excuse me, where is the station?","Scusi, dov'è la stazione?","Excusez-moi, où est la gare ?"],["Go straight on and then turn left.","Vada sempre dritto e poi giri a sinistra.","Allez tout droit, puis tournez à gauche."],["It is next to the bank, opposite the church.","È accanto alla banca, di fronte alla chiesa.","Elle est à côté de la banque, en face de l'église."],["Thank you, it isn't far.","Grazie, non è lontano.","Merci, ce n'est pas loin."]]],
+["m1","The missed train",[["Yesterday I missed the train because I woke up late.","Ieri ho perso il treno perché mi sono svegliato tardi.","Hier, j'ai raté le train parce que je me suis réveillé tard."],["While I was waiting for the next one, I ran into an old friend.","Mentre aspettavo quello dopo, ho incontrato un vecchio amico.","Pendant que j'attendais le suivant, j'ai croisé un vieil ami."],["We talked for an hour and drank a terrible coffee.","Abbiamo parlato per un'ora e bevuto un caffè terribile.","Nous avons parlé pendant une heure et bu un café horrible."],["In the end, I arrived late but in a good mood.","Alla fine sono arrivato in ritardo, ma di buon umore.","Finalement, je suis arrivé en retard, mais de bonne humeur."]]],
+["m2","The interview",[["Next week I will have an interview with a big company.","La settimana prossima avrò un colloquio con una grande azienda.","La semaine prochaine, j'aurai un entretien avec une grande entreprise."],["I have already read everything about them, but I am still nervous.","Ho già letto tutto su di loro, ma sono ancora nervoso.","J'ai déjà tout lu sur eux, mais je suis encore nerveux."],["My sister helped me prepare the answers.","Mia sorella mi ha aiutato a preparare le risposte.","Ma sœur m'a aidé à préparer les réponses."],["If everything goes well, I will start in September.","Se tutto andrà bene, comincerò a settembre.","Si tout se passe bien, je commencerai en septembre."]]],
+["m3","Spending less",[["This year I decided to spend less.","Quest'anno ho deciso di spendere meno.","Cette année, j'ai décidé de dépenser moins."],["Before, I used to eat out almost every day.","Prima mangiavo fuori quasi ogni giorno.","Avant, je mangeais au restaurant presque tous les jours."],["Now I cook at home and take my lunch with me.","Adesso cucino a casa e mi porto il pranzo.","Maintenant, je cuisine à la maison et j'emporte mon déjeuner."],["With the money I save, I will go on a trip.","Con i soldi che risparmio farò un viaggio.","Avec l'argent que j'économise, je ferai un voyage."]]],
+["m4","Dinner with friends",[["Last night we had dinner at Marco's place.","Ieri sera abbiamo cenato a casa di Marco.","Hier soir, nous avons dîné chez Marco."],["He had cooked for six, but ten of us came.","Aveva cucinato per sei, ma siamo venuti in dieci.","Il avait cuisiné pour six, mais nous sommes venus à dix."],["Nobody complained, because there was a huge dessert.","Nessuno si è lamentato, perché c'era un dolce enorme.","Personne ne s'est plaint, parce qu'il y avait un énorme dessert."],["Next time I will bring something to eat too.","La prossima volta porterò anch'io qualcosa da mangiare.","La prochaine fois, j'apporterai aussi quelque chose à manger."]]],
+["m5","Learning to dance",[["When I was a child, I was embarrassed to dance.","Da bambino mi vergognavo di ballare.","Quand j'étais petit, j'avais honte de danser."],["A friend convinced me to try a lesson.","Un amico mi ha convinto a provare una lezione.","Un ami m'a convaincu d'essayer un cours."],["At first I stepped on everyone's feet.","All'inizio pestavo i piedi a tutti.","Au début, je marchais sur les pieds de tout le monde."],["Now I practise every evening and I really like it.","Adesso mi esercito ogni sera e mi piace molto.","Maintenant, je m'entraîne tous les soirs et ça me plaît beaucoup."]]],
+["m6","The lost phone",[["I can't find my phone anywhere.","Non trovo il telefono da nessuna parte.","Je ne trouve mon téléphone nulle part."],["I had it in my hand when I got off the bus.","Ce l'avevo in mano quando sono sceso dall'autobus.","Je l'avais à la main quand je suis descendu du bus."],["Maybe I left it at the supermarket.","Forse l'ho lasciato al supermercato.","Je l'ai peut-être laissé au supermarché."],["Could you call me, please?","Potresti chiamarmi, per favore?","Tu pourrais m'appeler, s'il te plaît ?"]]],
+["m7","Up in the mountains",[["We left early in the morning to avoid the traffic.","Siamo partiti la mattina presto per evitare il traffico.","Nous sommes partis tôt le matin pour éviter les embouteillages."],["The path was longer than we thought.","Il sentiero era più lungo di quanto pensassimo.","Le sentier était plus long que nous ne le pensions."],["When we reached the top, it started to snow.","Quando siamo arrivati in cima, ha cominciato a nevicare.","Quand nous sommes arrivés au sommet, il a commencé à neiger."],["I have never seen anything so beautiful.","Non ho mai visto niente di così bello.","Je n'ai jamais rien vu d'aussi beau."]]],
+["m8","Moving house",[["We have just moved to a new neighbourhood.","Ci siamo appena trasferiti in un nuovo quartiere.","Nous venons de déménager dans un nouveau quartier."],["The neighbours are kind, but they make a lot of noise at night.","I vicini sono gentili, ma di notte fanno molto rumore.","Les voisins sont gentils, mais ils font beaucoup de bruit la nuit."],["I still have to buy a desk and two chairs.","Devo ancora comprare una scrivania e due sedie.","Je dois encore acheter un bureau et deux chaises."],["When everything is ready, I will invite you to dinner.","Quando sarà tutto pronto, ti inviterò a cena.","Quand tout sera prêt, je t'inviterai à dîner."]]],
+["h1","A difficult decision",[["If I had known how hard it would be, I would have started earlier.","Se avessi saputo quanto sarebbe stato difficile, avrei cominciato prima.","Si j'avais su à quel point ce serait difficile, j'aurais commencé plus tôt."],["My parents think that I should accept the offer.","I miei genitori pensano che io debba accettare l'offerta.","Mes parents pensent que je devrais accepter l'offre."],["I, on the other hand, am afraid that the job is boring.","Io, invece, ho paura che il lavoro sia noioso.","Moi, en revanche, j'ai peur que le travail soit ennuyeux."],["Whatever I decide, I don't want to have regrets.","Qualunque cosa decida, non voglio avere rimpianti.","Quoi que je décide, je ne veux pas avoir de regrets."]]],
+["h2","The start-up",[["Two years ago nobody would have bet on that idea.","Due anni fa nessuno avrebbe scommesso su quell'idea.","Il y a deux ans, personne n'aurait parié sur cette idée."],["Although they had little money, the founders did not give up.","Benché avessero pochi soldi, i fondatori non si sono arresi.","Bien qu'ils aient eu peu d'argent, les fondateurs n'ont pas abandonné."],["They needed someone who knew the market well.","Avevano bisogno di qualcuno che conoscesse bene il mercato.","Ils avaient besoin de quelqu'un qui connaisse bien le marché."],["Today the company is worth millions, and everyone says they always believed in it.","Oggi l'azienda vale milioni e tutti dicono di averci sempre creduto.","Aujourd'hui, l'entreprise vaut des millions et tout le monde dit y avoir toujours cru."]]],
+["h3","A city without cars",[["The city council has decided to close the centre to cars.","Il comune ha deciso di chiudere il centro alle auto.","La mairie a décidé de fermer le centre aux voitures."],["Shopkeepers fear that customers will go elsewhere.","I negozianti temono che i clienti vadano altrove.","Les commerçants craignent que les clients aillent ailleurs."],["It would be better if there were more buses, even in the evening.","Sarebbe meglio se ci fossero più autobus, anche di sera.","Il vaudrait mieux qu'il y ait plus de bus, même le soir."],["Let's hope that at least the air becomes cleaner.","Speriamo che almeno l'aria diventi più pulita.","Espérons qu'au moins l'air deviendra plus propre."]]],
+["h4","An apology",[["I am sorry I didn't call you back sooner.","Mi dispiace di non averti richiamato prima.","Je suis désolé de ne pas t'avoir rappelé plus tôt."],["I thought you were angry with me.","Pensavo che tu fossi arrabbiato con me.","Je pensais que tu étais fâché contre moi."],["I should have told you the truth from the beginning.","Avrei dovuto dirti la verità fin dall'inizio.","J'aurais dû te dire la vérité dès le début."],["I would like us to talk about it in person before you leave.","Vorrei che ne parlassimo di persona prima che tu parta.","Je voudrais que nous en parlions en personne avant que tu partes."]]],
+["h5","Living abroad",[["Living abroad is not as easy as it seems.","Vivere all'estero non è così facile come sembra.","Vivre à l'étranger n'est pas aussi facile qu'il y paraît."],["You have to get used to different customs without forgetting your own.","Bisogna abituarsi a usanze diverse senza dimenticare le proprie.","Il faut s'habituer à des coutumes différentes sans oublier les siennes."],["The more I speak with the locals, the better I understand their sense of humour.","Più parlo con la gente del posto, meglio capisco il loro senso dell'umorismo.","Plus je parle avec les gens du coin, mieux je comprends leur sens de l'humour."],["If I had stayed at home, I would never have discovered all this.","Se fossi rimasto a casa, non avrei mai scoperto tutto questo.","Si j'étais resté chez moi, je n'aurais jamais découvert tout cela."]]],
+["h6","The investment",[["An investor should never put all their money into a single share.","Un investitore non dovrebbe mai mettere tutti i suoi soldi in una sola azione.","Un investisseur ne devrait jamais mettre tout son argent dans une seule action."],["It is likely that prices will fall before rising again.","È probabile che i prezzi scendano prima di risalire.","Il est probable que les prix baisseront avant de remonter."],["Unless you need the money right away, it is better to wait.","A meno che tu non abbia bisogno subito dei soldi, è meglio aspettare.","À moins que tu n'aies besoin de l'argent tout de suite, il vaut mieux attendre."],["Those who sold too early regretted it.","Chi ha venduto troppo presto se n'è pentito.","Ceux qui ont vendu trop tôt l'ont regretté."]]],
+["h7","A moving film",[["It is the most moving film I have ever seen.","È il film più commovente che abbia mai visto.","C'est le film le plus émouvant que j'aie jamais vu."],["The main character pretends that nothing has happened.","Il protagonista fa finta che non sia successo niente.","Le personnage principal fait comme si de rien n'était."],["Only at the end do we find out that the letter had never been sent.","Solo alla fine si scopre che la lettera non era mai stata spedita.","Ce n'est qu'à la fin qu'on découvre que la lettre n'avait jamais été envoyée."],["I would like to be able to watch it again for the first time.","Vorrei poterlo rivedere per la prima volta.","J'aimerais pouvoir le revoir pour la première fois."]]],
+["h8","Phones at dinner",[["We look at our phones without even realising it.","Guardiamo il telefono senza nemmeno rendercene conto.","Nous regardons notre téléphone sans même nous en rendre compte."],["I wonder how people managed to meet up before.","Mi chiedo come facesse la gente a incontrarsi prima.","Je me demande comment les gens faisaient pour se retrouver avant."],["It is not that technology is bad: it all depends on how we use it.","Non è che la tecnologia sia un male: dipende tutto da come la usiamo.","Ce n'est pas que la technologie soit mauvaise : tout dépend de la façon dont nous l'utilisons."],["If everyone switched off their phone at dinner, we would talk more.","Se tutti spegnessero il telefono a cena, parleremmo di più.","Si tout le monde éteignait son téléphone au dîner, nous parlerions davantage."]]]];
+const TKEY='excelsior-translate',TLV=[['e','Easy'],['m','Medium'],['h','Hard']]; // the page being written stays on this device; scores sync in S.trDone
+let TR={step:'setup',lv:'e'},trSig='',trOwnOpen=false,trUndo=[],trRedo=[],trTool='pen',trCur=null,trPenT=0,trRO=null,trTm=0,trErased=false;
+try{const x=JSON.parse(localStorage.getItem(TKEY));if(x&&x.step)TR=x;if(TR.step!=='setup'&&lmode!=='fold'){lmode='trans';lang=TR.sl}}catch(e){}
+const trSave=()=>{clearTimeout(trTm);trTm=0;try{localStorage.setItem(TKEY,JSON.stringify(TR))}catch(e){toast('This page is too long to save on this device')}};
+const trLater=()=>{clearTimeout(trTm);trTm=setTimeout(trSave,400)};
+window.addEventListener('pagehide',()=>{if(trTm)trSave()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&trTm)trSave()});
+const trMode=()=>{let m='';try{m=localStorage.getItem('excelsior-translate-input')||''}catch(e){}return m||(Math.min(screen.width,screen.height)<600?'type':'ink')};
+const trKey=id=>TR_L()+'|'+id,TR_L=()=>TR.step==='setup'?lang:TR.sl;
+function trOpen(t,own){TR={step:'write',lv:TR.lv,sl:lang,id:Date.now(),t:t[0],title:t[1],own:own?1:0,src:t[2],rows:t[2].map(r=>[r[0],r[lang==='it'?1:2]||'']),m:trMode(),h:900,ink:[],txt:'',mk:[],xp:0};trUndo=[];trRedo=[];trTool='pen';trGo('write')}
+function trNew(){const d=S.trDone||{},L=TRT.filter(t=>t[0][0]===TR.lv).map(t=>({t,n:(d[trKey(t[0])]||{}).n||0,k:Math.random()})).filter(x=>x.t[0]!==TR.t);L.sort((a,b)=>a.n-b.n||a.k-b.k);trOpen(L[0].t)}
+const trSplit=x=>(x.replace(/\s+/g,' ').match(/[^.!?…]+(?:[.!?…]+["”»']*|$)/g)||[]).map(y=>y.trim()).filter(Boolean);
+function trGo(step){TR.step=step;trSave();renderLang();const y=$('#trBox').getBoundingClientRect().top+scrollY-foTopH();window.scrollTo(0,step==='setup'?0:Math.max(0,y))}
+const TI={pen:'<path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 013 3L8 19z"/><path d="M14.5 6.5l3 3"/>',er:'<path d="M8 20l-4.5-4.5a1.5 1.5 0 010-2L13 4a1.5 1.5 0 012 0l5 5a1.5 1.5 0 010 2L11 20z"/><path d="M8.5 8.5l7 7M8 20h12"/>',un:'<path d="M8 5L4 9l4 4"/><path d="M4 9h10a5.5 5.5 0 010 11h-3"/>',re:'<path d="M16 5l4 4-4 4"/><path d="M20 9H10a5.5 5.5 0 000 11h3"/>',cl:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',kb:'<rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/>'};
+const trB=(a,ic,label,cls,dis)=>`<button type="button" data-act="${a}" class="${cls||''}" aria-label="${label}" title="${label}" ${dis?'disabled':''}><svg viewBox="0 0 24 24" aria-hidden="true">${TI[ic]}</svg></button>`;
+const trC=()=>TR.step==='check'?1:0; // 1 = red pen
+function trBarHtml(){const m=TR.m,c=trC();
+  if(m==='type')return c?'':`<div class="t-bar">${trB('tr-mode','pen','Write with Apple Pencil').replace('</button>','<span>Write with Apple Pencil</span></button>')}</div>`;
+  return `<div class="t-bar">${trB('tr-pen','pen',c?'Red pen':'Pen',(c?'t-red ':'')+(trTool==='pen'?'on':''))}${trB('tr-er','er','Eraser',trTool==='er'?'on':'')}${trB('tr-un','un','Undo','',!trUndo.length)}${trB('tr-re','re','Redo','',!trRedo.length)}${trB('tr-cl','cl','Clear page','',!TR.ink.some(s=>s.c===c))}${c?'':trB('tr-mode','kb','Type instead')}</div>`}
+function trBar(){const b=$('#trBar');if(b)b.innerHTML=trBarHtml()}
+function trPage(){const ty=TR.m==='type',done=TR.step!=='write';
+  return `<div class="f-sheet">${$('#trBox').clientWidth>640||innerWidth>640?foDrawW:foDraw}<div class="f-win"><div class="f-track"><div class="f-col k4 t-page${ty?' t-type':''}" id="trPg">${ty?`<textarea id="trTxt" ${done?'readonly':''} aria-label="Your translation" placeholder="Write in ${LN[TR.sl]}…" autocapitalize="sentences" autocorrect="off" spellcheck="false" lang="${TR.sl}">${esc(TR.txt)}</textarea>`:'<canvas id="trCv" role="img" aria-label="Your handwritten translation"></canvas>'}</div></div></div></div>`}
+const trLeaveRow=t=>`<div class="row" style="align-items:center"><h2 style="margin:0">${t}</h2><span style="display:flex;align-items:center;flex:none">${foPapBtn()}<button type="button" class="link" data-act="tr-leave" aria-label="Leave text">Leave</button></span></div>`;
+function renderTr(){const box=$('#trBox'),s=TR.step;if(!box)return;
+  if(s!=='setup'){const sig=TR.id+s+TR.m;if(sig===trSig)return;trSig=sig}else{trSig='';if(trOwnOpen&&document.activeElement&&/^trOwn/.test(document.activeElement.id))return}
+  foPaper();box.style.setProperty('--ftop',foTopH()+'px');if(trRO){trRO.disconnect();trRO=null}
+  if(s==='setup'){const d=S.trDone||{},L=TRT.filter(t=>t[0][0]===TR.lv);
+    box.innerHTML=`<div class="flash"><p class="small muted">Translate mode · English → ${LN[lang]}</p><div class="w" style="font-size:22px">Write a whole paragraph</div><p class="small muted">Read a short English text and write it in ${LN[lang]} by hand with your Apple Pencil, or type it. Then compare it with a model translation and mark each sentence.</p>
+    <p class="small" style="font-weight:600;margin:14px 0 6px">Level</p><div class="subtabs" style="margin:0" role="group">${TLV.map(z=>`<button type="button" data-act="tr-lv" data-v="${z[0]}" class="${TR.lv===z[0]?'on':''}">${z[1]}</button>`).join('')}</div>
+    <p class="small" style="font-weight:600;margin:14px 0 6px">Paper</p><div class="subtabs" style="margin:0;grid-template-columns:1fr 1fr" role="group">${[['','Squared','sq'],['night','Black','']].map(z=>`<button type="button" data-act="fo-pap" data-v="${z[0]}" class="${foPap===z[0]?'on':''}"><span class="f-sw ${z[2]}"></span>${z[1]}</button>`).join('')}</div>
+    ${TR.back?`<button type="button" class="btn" data-act="tr-resume">Continue “${esc(TR.title)}” (${LN[TR.sl]})</button>`:''}<button type="button" class="${TR.back?'ghost':'btn'}" ${TR.back?'style="width:100%;margin-top:8px"':''} data-act="tr-new">New text</button></div>
+    <details class="card" style="margin-top:12px"><summary>Choose a text</summary><div class="t-list">${L.map(t=>{const x=d[lang+'|'+t[0]];return `<button type="button" data-act="tr-pick" data-v="${t[0]}"><span>${esc(t[1])}</span><span class="small muted">${x?'best '+x.best+'%':'new'}</span></button>`}).join('')}</div></details>
+    <details class="card" id="trOwn" ${trOwnOpen?'open':''}><summary>Use my own text</summary><label for="trOwnE">English text</label><textarea id="trOwnE" rows="4" style="min-height:110px;font:16px Inter,sans-serif;color:var(--ink);background:var(--soft)!important;border:1px solid var(--line);border-radius:10px;padding:11px 12px;overflow:auto"></textarea><label for="trOwnM">${LN[lang]} translation to compare with (optional)</label><textarea id="trOwnM" rows="3" style="min-height:80px;font:16px Inter,sans-serif;color:var(--ink);background:var(--soft)!important;border:1px solid var(--line);border-radius:10px;padding:11px 12px;overflow:auto"></textarea><button type="button" class="btn" data-act="tr-own">Translate this</button></details>`;
+    return}
+  if(s==='res'){const n=TR.rows.length,c=k=>TR.mk.filter(x=>x===k).length;
+    box.innerHTML=`<div class="t-top"><h2 style="margin-top:14px">${esc(TR.title)} · +${Math.round(TR.xp)} XP</h2><div class="stats"><div><b>${c(2)}/${n}</b><span>right</span></div><div><b>${c(1)}</b><span>nearly</span></div><div><b>${c(0)}</b><span>wrong</span></div></div>
+    ${c(2)<n?`<h2 style="font-size:17px">Worth another look</h2><div class="t-text" style="position:static;max-height:none"><ol>${TR.rows.map((r,i)=>TR.mk[i]===2?'':`<li><span class="t-en">${esc(r[0])}</span>${r[1]?`<br><span class="t-m">${esc(r[1])}${spk(r[1],TR.sl)}</span>`:''}</li>`).join('')}</ol></div>`:'<p style="margin-top:14px">Every sentence right.</p>'}
+    <button type="button" class="btn" data-act="tr-new">New text</button><button type="button" class="ghost" style="width:100%;margin-top:8px" data-act="tr-again">Same text again</button><button type="button" class="ghost" style="width:100%;margin-top:8px" data-act="tr-home">Back to Lingue</button></div>`;return}
+  const chk=s==='check',ink=TR.m!=='type';
+  box.innerHTML=`${trLeaveRow(chk?'Compare and mark':'Write it in '+LN[TR.sl])}<p class="small muted">${chk?(ink?'Your pen is red now: correct your page, then mark each sentence. Other wordings can be right too.':'Mark each sentence. Other wordings can be right too.'):ink?'Write with your Apple Pencil; your finger scrolls. The page grows as you reach the bottom.':'Type your translation on the page.'}</p>
+  <div class="t-grid${ink?' t-ink':chk?' t-chk':''}"><div class="t-text" id="trText">${trText()}</div><div><div id="trBar" style="display:contents">${trBarHtml()}</div>${trPage()}</div></div>
+  <button type="button" class="btn" data-act="${chk?'tr-done':'tr-check'}" id="trGoB" ${chk&&!trAll()?'disabled style="opacity:.5"':''}>${chk?'Finish':'Compare with the model'}</button>`;
+  if(ink)trWire();else trFit()}
+const trAll=()=>TR.rows.every((_,i)=>TR.mk[i]!=null);
+function trText(){const chk=TR.step==='check';
+  if(!chk)return `<ol>${TR.rows.map(r=>`<li>${esc(r[0])}</li>`).join('')}</ol>`;
+  return `${TR.model?`<p class="t-m" style="margin-top:10px">${esc(TR.model)}${spk(TR.model,TR.sl)}</p>`:''}<ol>${TR.rows.map((r,i)=>`<li>${r[1]?`<span class="t-m">${esc(r[1])}${spk(r[1],TR.sl)}</span><br><span class="t-en">${esc(r[0])}</span>`:esc(r[0])}<div class="t-mark" role="group" aria-label="Sentence ${i+1}">${[[2,'Right'],[1,'Nearly'],[0,'Wrong']].map(m=>`<button type="button" data-act="tr-mark" data-i="${i}" data-v="${m[0]}" class="m${m[0]}${TR.mk[i]===m[0]?' on':''}">${m[1]}</button>`).join('')}</div></li>`).join('')}</ol>`}
+function trFit(){const t=$('#trTxt');if(t){t.style.height='auto';t.style.height=Math.max(t.readOnly?0:420,t.scrollHeight)+'px'}}
+/* Ink: strokes are {c, p:[x,y,pressure,…]} on a page 1000 units wide, so they fit any screen size or rotation */
+const trK=()=>{const c=$('#trCv');return c?c.clientWidth/1000:0};
+function trPaint(){const cv=$('#trCv'),pg=$('#trPg');if(!cv)return;const w=pg.clientWidth;if(!w)return;
+  pg.style.setProperty('--u',w/1000+'px');pg.style.setProperty('--ph',TR.h);
+  const d=Math.min(2,window.devicePixelRatio||1),W=Math.round(w*d),H=Math.round(w/1000*TR.h*d);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+  const x=cv.getContext('2d');x.setTransform(W/1000,0,0,W/1000,0,0);x.clearRect(0,0,1000,TR.h);TR.ink.forEach(s=>{trStroke(x,s,0);trTail(x,s)})}
+function trStroke(x,s,from){const p=s.p,n=p.length/3,night=foPap==='night';x.strokeStyle=x.fillStyle=s.c?(night?'#ff7f70':'#c3221b'):(night?'#f5e15a':'#1b3fa8');x.lineCap=x.lineJoin='round';
+  const wd=i=>2+p[i*3+2]/100*3.4,X=i=>p[i*3],Y=i=>p[i*3+1];
+  if(n<2){if(!from){x.beginPath();x.arc(X(0),Y(0),wd(0)/1.6,0,7);x.fill()}return}
+  for(let i=Math.max(1,from);i<n;i++){const ax=i>1?(X(i-2)+X(i-1))/2:X(0),ay=i>1?(Y(i-2)+Y(i-1))/2:Y(0),bx=(X(i-1)+X(i))/2,by=(Y(i-1)+Y(i))/2;x.lineWidth=(wd(i-1)+wd(i))/2;x.beginPath();x.moveTo(ax,ay);x.quadraticCurveTo(X(i-1),Y(i-1),bx,by);x.stroke()}}
+function trTail(x,s){const p=s.p,n=p.length;if(n<6)return;x.beginPath();x.moveTo((p[n-6]+p[n-3])/2,(p[n-5]+p[n-2])/2);x.lineTo(p[n-3],p[n-2]);x.lineWidth=2+p[n-1]/100*3.4;x.stroke()}
+function trPush(){trUndo.push(TR.ink.slice());if(trUndo.length>80)trUndo.shift();trRedo=[]}
+function trWire(){const cv=$('#trCv'),pg=$('#trPg');
+  const pt=e=>{const b=cv.getBoundingClientRect(),k=b.width/1000;return [Math.round((e.clientX-b.left)/k*2)/2,Math.round((e.clientY-b.top)/k*2)/2,e.pointerType==='pen'?Math.round(Math.min(1,e.pressure||.3)*100):45]};
+  const erase=e=>{const [x,y]=pt(e),c=trC(),keep=TR.ink.filter(s=>{if(s.c!==c)return true;for(let i=0;i<s.p.length;i+=3){const a=s.p[i]-x,b=s.p[i+1]-y;if(a*a+b*b<196)return false}return true});
+    if(keep.length!==TR.ink.length){if(!trErased){trPush();trErased=true}TR.ink=keep;trPaint()}};
+  cv.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||e.button>0&&e.button!==5)return;e.preventDefault();trPenT=Date.now();try{cv.setPointerCapture(e.pointerId)}catch(x){}
+    if(trTool==='er'||e.button===5){trErased=false;trCur={er:1,id:e.pointerId};erase(e);return}
+    trCur={id:e.pointerId,s:{c:trC(),p:pt(e)}}});
+  cv.addEventListener('pointermove',e=>{if(!trCur||e.pointerId!==trCur.id)return;e.preventDefault();trPenT=Date.now();let ev=e.getCoalescedEvents?e.getCoalescedEvents():[];if(!ev.length)ev=[e];
+    if(trCur.er){ev.forEach(erase);return}
+    const p=trCur.s.p,from=p.length/3;ev.forEach(q=>{const a=pt(q),n=p.length,dx=a[0]-p[n-3],dy=a[1]-p[n-2];if(dx*dx+dy*dy<1.5)return;p.push(a[0],a[1],Math.round((p[n-1]+a[2])/2))});
+    if(p.length/3>from)trStroke(cv.getContext('2d'),trCur.s,from)});
+  const end=e=>{if(!trCur||e.pointerId!==trCur.id)return;trPenT=Date.now();const c=trCur;trCur=null;
+    if(!c.er){trPush();TR.ink.push(c.s);const x=cv.getContext('2d');if(c.s.p.length===3)trStroke(x,c.s,0);else trTail(x,c.s);
+      let m=0;for(let i=1;i<c.s.p.length;i+=3)m=Math.max(m,c.s.p[i]);if(m>TR.h-140&&TR.h<3600){TR.h+=420;trPaint()}}
+    trBar();trLater()};
+  cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+  // iPadOS: stop the Pencil from scrolling the page, and ignore the palm while writing; a finger on its own still scrolls
+  const guard=e=>{const pen=[...e.changedTouches].some(t=>t.touchType==='stylus');if((pen||trCur||Date.now()-trPenT<500)&&e.cancelable)e.preventDefault()};
+  cv.addEventListener('touchstart',guard,{passive:false});cv.addEventListener('touchmove',guard,{passive:false});cv.addEventListener('contextmenu',e=>e.preventDefault());
+  trPaint();trRO=new ResizeObserver(()=>{const k=pg.clientWidth/1000+'px';if(pg.style.getPropertyValue('--u')!==k)trPaint()});trRO.observe(pg)}
+function trFinish(){const pts=[0,5,10];TR.xp=0;TR.mk.forEach(m=>{logRev(TR.sl);const t=today();S.revLog[t]=(S.revLog[t]||0)+1;foPts(pts[m]);TR.xp+=1+pts[m]/5});
+  const sc=Math.round(TR.mk.reduce((a,m)=>a+pts[m],0)/TR.mk.length*10);
+  if(!TR.own){const k=TR.sl+'|'+TR.t,d=Object.assign({},S.trDone||{}),o=d[k]||{n:0,best:0};d[k]={n:o.n+1,best:Math.max(o.best,sc),d:today()};S.trDone=d}
+  TR.step='res';trSave();commit();trGo('res')}
+function trAct(a,b){const v=b.dataset.v;
+  if(a==='tr-lv'){TR.lv=v;trSave();renderTr()}
+  else if(a==='tr-new'){if(TR.step==='res')lang=TR.sl;trNew()}
+  else if(a==='tr-pick'){const t=TRT.find(x=>x[0]===v);if(t){trOpen(t)}}
+  else if(a==='tr-own'){const e=trSplit($('#trOwnE').value),m=trSplit($('#trOwnM').value);if(!e.length){toast('Paste an English text first');return}
+    const same=m.length===e.length;trOwnOpen=false;trOpen(['own','My text',e.map((x,i)=>{const r=[x,'',''];if(same)r[lang==='it'?1:2]=m[i];return r})],1);if(m.length&&!same){TR.model=m.join(' ');trSave()}}
+  else if(a==='tr-leave'){TR.back=TR.step;trGo('setup')}
+  else if(a==='tr-resume'){const x=TR.back;TR.back='';lang=TR.sl;trGo(x)}
+  else if(a==='tr-home'){TR={step:'setup',lv:TR.lv,t:TR.t};trGo('setup')}
+  else if(a==='tr-again'){lang=TR.sl;const o=TR;trOpen([o.t,o.title,o.src||o.rows],o.own);if(o.model){TR.model=o.model;trSave()}}
+  else if(a==='tr-mode'){TR.m=TR.m==='type'?'ink':'type';try{localStorage.setItem('excelsior-translate-input',TR.m)}catch(e){}trSave();renderTr();const t=$('#trTxt');if(t)t.focus({preventScroll:true})}
+  else if(a==='tr-pen'){trTool='pen';trBar()}
+  else if(a==='tr-er'){trTool='er';trBar()}
+  else if(a==='tr-un'||a==='tr-re'){const f=a==='tr-un'?trUndo:trRedo,g=a==='tr-un'?trRedo:trUndo;if(f.length){g.push(TR.ink.slice());TR.ink=f.pop();trPaint();trBar();trLater()}}
+  else if(a==='tr-cl'){const c=trC();trPush();TR.ink=TR.ink.filter(s=>s.c!==c);trPaint();trTool='pen';trBar();trLater()}
+  else if(a==='tr-check'){if(TR.m==='type'?!TR.txt.trim():!TR.ink.length){toast('Write your translation first');return}trUndo=[];trRedo=[];trTool='pen';trGo('check')}
+  else if(a==='tr-mark'){TR.mk[+b.dataset.i]=+v;trSave();b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));const g=$('#trGoB');if(trAll()){g.disabled=false;g.style.opacity=''}}
+  else if(a==='tr-done'){if(trAll())trFinish()}}
+document.addEventListener('input',e=>{if(e.target.id==='trTxt'){TR.txt=e.target.value;trFit();trLater()}});
+document.addEventListener('toggle',e=>{if(e.target.id==='trOwn')trOwnOpen=e.target.open},true);
 
 const FMP='https://financialmodelingprep.com/stable/';
 const isUK=s=>/\.L$/i.test(s);
@@ -3741,6 +3907,7 @@ document.addEventListener('click',e=>{
   else if(a==='lang'){lang=b.dataset.v;queue=[];cur=null;sessionDone=0;gcur=null;gq=[];gDone=0;renderLang()}
   else if(a==='start-rev'){startReview(!!b.dataset.x)}
   else if(/^fo-/.test(a))foAct(a,b);
+  else if(/^tr-/.test(a))trAct(a,b);
   else if(a==='show-ans'){shown=true;renderReview();if(cur&&S.ttsAuto&&S.langDir==='b')say(cur.f,cur.lang)}
   else if(a==='rate'){rate(b.dataset.v)}
   else if(a==='lmode'){lmode=b.dataset.v;wcur=null;wq=[];wDone=0;gcur=null;gq=[];gDone=0;renderLang()}
