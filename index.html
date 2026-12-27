@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&text=%D0%9C%D0%B0%D0%B9%D0%BA%D0%BBSay&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Caveat:wght@500;600;700&family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a personal coach in your pocket — direct, encouraging, no fluff
    IDEA: a passbook crossed with a training notebook: every entry stamped, totals up front
@@ -185,6 +185,50 @@ button{font:600 15px Inter,sans-serif;min-height:44px;border-radius:10px;border:
 .rate{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:16px}
 .rate button{padding:4px 2px;font-size:14px;line-height:1.2}
 .rate button span{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+/* Lingue → Fold (v5.15.0) */
+/* sheet: a squared page torn out of a ring notebook; paper stays paper in dark mode */
+#foldBox .f-sheet{--pap:#f8f6e9;--pen:#1c2340;--pencil:#5d5d62;--red:#c3221b;--h:62px;--q:calc(var(--h)/3);color-scheme:light;color:var(--pen);margin:14px -6px 0;font-family:Caveat,"Bradley Hand",cursive;filter:drop-shadow(0 1px 1px #0005) drop-shadow(0 9px 12px #0004)}
+#foldBox .f-win{overflow:clip}
+#foldBox .f-track{display:flex;perspective:1100px;transition:transform .75s cubic-bezier(.45,.05,.25,1)}
+#foldBox .f-col{flex:0 0 50%;position:relative;z-index:2;padding:var(--q) 0 14px;background:
+ linear-gradient(#fffef9,#fffef900 16px),
+ linear-gradient(90deg,#0000 calc(100% - 1px),#a9b6c266 0) 0 0/calc(100%/8) 100%,
+ linear-gradient(#0000 calc(100% - 1px),#a9b6c266 0) 0 0/100% var(--q),var(--pap)}
+#foldBox .f-col::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#5a4a2a26,#0000 9px calc(100% - 7px),#5a4a2a18)}
+#foldBox .f-col.k0::after{background:linear-gradient(90deg,#0000 calc(100% - 7px),#5a4a2a18)}
+#foldBox .f-col.f-flap{transform-origin:100% 50%;transition:transform .75s cubic-bezier(.45,.05,.25,1),filter .75s;z-index:1}
+#foldBox .f-track.f-go{transform:translateX(-50%)}
+#foldBox .f-track.f-go .f-flap{transform:rotateY(-178deg);filter:brightness(.6)}
+#foldBox .f-hd,#foldBox .f-cell{display:flex;align-items:center;padding:0 10px 0 14px}
+#foldBox .f-hd{height:calc(var(--q)*2);font-size:23px;font-weight:700}
+#foldBox .f-hd span{border-bottom:2px solid var(--pen);border-radius:50% 40%/3px;line-height:1;padding:0 8px 2px 2px;transform:rotate(-1.2deg)}
+#foldBox .f-cell{height:var(--h);font-size:24px;line-height:.95;font-weight:600;overflow-wrap:anywhere;position:relative}
+#foldBox .f-cell.f-lg{font-size:21px}
+#foldBox button.f-cell{width:100%;border:0;border-radius:0;background:none;color:inherit;font-family:inherit;text-align:left;justify-content:space-between;gap:6px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y}
+#foldBox button.f-cell.f-pk::after{content:"peeked";flex:none;margin-right:-4px;font-size:16px;font-weight:500;color:var(--pencil);transform:rotate(-7deg)}
+#foldBox button.f-cell:active{background:#5a4a2a14}
+#foldBox .f-blank{padding:0}
+#foldBox .f-blank input{width:100%;height:100%;border:0;background:none;color:#1b3fa8;font:600 24px Caveat,"Bradley Hand",cursive;padding:0 10px 0 14px;border-radius:0;caret-color:#1b3fa8}
+#foldBox .f-blank input:focus{outline:0;background:linear-gradient(#1b3fa8,#1b3fa8) 14px calc(100% - 13px)/calc(100% - 28px) 2px no-repeat,#1b3fa80d}
+#foldBox .f-peek{position:absolute;inset:0;background:linear-gradient(90deg,#5a4a2a33,#0000 12px),#efecdb;display:flex;align-items:center;padding:0 10px 0 14px;transform-origin:0 50%;transform:perspective(600px) rotateY(-92deg);visibility:hidden;transition:transform .22s ease-out,visibility 0s .22s;z-index:3;box-shadow:2px 2px 6px #0004}
+#foldBox .f-peek.f-op{transform:none;visibility:visible;transition:transform .22s ease-out}
+#foldBox .f-res{flex-direction:column;align-items:flex-start;justify-content:center}
+#foldBox .f-res b{font-weight:600;line-height:.95}#foldBox .f-res .good{color:#1b3fa8}#foldBox .f-res .good i{color:var(--red);font-style:normal;font-weight:700}
+#foldBox .f-res b:not(.good){color:var(--red)}
+#foldBox .f-res s{font-size:19px;line-height:.95;color:#1b3fa8;text-decoration-color:var(--red);text-decoration-thickness:2px}
+#foldBox .f-res u{text-decoration-color:var(--red)!important;text-decoration-thickness:2px;text-underline-offset:2px;color:inherit!important}
+#foldBox .f-res .small{font-size:17px;line-height:.95;color:var(--pencil)}
+#foldBox .f-ln{display:flex;width:100%;justify-content:space-between;align-items:center;gap:6px}#foldBox .f-ln s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#foldBox .f-res button{flex:none;min-height:0;padding:9px 4px;margin:-9px -4px;text-decoration:underline;font:600 17px/1 Caveat,cursive;color:var(--pencil)}
+#foldBox .f-res button{border:0;background:none}
+#foldBox .f-bar{position:sticky;top:var(--ftop,60px);z-index:4;background:var(--bg);padding:8px 0;display:flex;gap:6px;overflow-x:auto}
+#foldBox .f-bar button{flex:1 0 36px;min-height:40px;padding:0;background:var(--soft);font-weight:500;font-size:17px}
+#foldBox .f-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 12px}
+#foldBox .f-steps i{height:4px;border-radius:4px;background:var(--line)}#foldBox .f-steps i.d{background:var(--blue)}
+#foldBox .f-miss{border-top:1px solid var(--line);padding:10px 0;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:2px 12px}#foldBox .f-miss>span:last-child{grid-column:1/-1}
+#areaLingue.folding #foldBox{padding-top:12px}
+#areaLingue.folding>:not(#foldBox){display:none!important}
+@media (prefers-reduced-motion:reduce){#foldBox .f-track,#foldBox .f-flap,#foldBox .f-peek{transition:none!important}}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
 .stats div{background:var(--soft);border-radius:12px;padding:10px;text-align:center}
 .stats b{display:block;font:700 22px Sora,sans-serif}
@@ -611,15 +655,17 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
       <div><b id="lTotal">0</b><span>words</span></div>
       <div><b id="lStreak">0</b><span id="lStreakL">day streak</span></div>
     </div>
-    <div class="subtabs" style="grid-template-columns:1fr 1fr 1fr;margin-top:14px" role="tablist">
+    <div class="subtabs" style="grid-template-columns:1fr 1fr;margin-top:14px" role="tablist">
       <button data-act="lmode" data-v="flash" role="tab">Flashcards</button>
       <button data-act="lmode" data-v="write" role="tab">Write test</button>
+      <button data-act="lmode" data-v="fold" role="tab">Fold</button>
       <button data-act="lmode" data-v="gram" role="tab">Grammar</button>
     </div>
     <div id="packWrap" style="margin-bottom:12px"><label for="lPack">Words to practise</label><select id="lPack"></select></div>
     <div id="review"></div>
     <div id="writeBox" hidden></div>
     <div id="gramBox" hidden></div>
+    <div id="foldBox" hidden></div>
     <div id="dirWrap"><label for="lDir">Practice direction</label>
     <select id="lDir"><option value="f">Foreign word → English</option><option value="b">English → foreign word</option></select></div>
 
@@ -765,7 +811,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
         <div class="grid2" style="margin-top:8px"><button class="btn" style="margin:0;background:var(--hot);border-color:var(--hot)" data-act="do-import">Replace</button><button class="ghost" data-act="cancel-import">Cancel</button></div>
       </div>
     </div>
-    <p class="small muted" style="margin:16px 0">Excelsior · v5.14.1 · Sarò il migliore</p>
+    <p class="small muted" style="margin:16px 0">Excelsior · v5.15.0 · Sarò il migliore</p>
   </div>
 </section>
 </main>
@@ -1616,8 +1662,8 @@ function renderLang(){
   $('#packBox').innerHTML=(missing?`<button class="ghost" style="width:100%;margin-bottom:10px" data-act="add-pack">Add ${LN[lang]} starter pack · ${missing} words</button>`:'')+XPACKS[lang].map(x=>{const m=x.w.filter(p=>!have.has(p[0].toLowerCase())).length;return m?`<button class="ghost" style="width:100%;margin-bottom:10px" data-act="add-xpack" data-v="${x.id}">Add ${esc(x.name)} pack · ${m} words</button>`:''}).join('');
   $('#wlSum').textContent='Your '+LN[lang]+' words ('+mine.length+')';
   document.querySelectorAll('[data-act=lmode]').forEach(b=>{b.classList.toggle('on',b.dataset.v===lmode);b.setAttribute('aria-selected',b.dataset.v===lmode)});
-  $('#review').hidden=lmode!=='flash';$('#dirWrap').hidden=lmode!=='flash';$('#writeBox').hidden=lmode!=='write';$('#gramBox').hidden=lmode!=='gram';if(lmode==='gram')$('#packWrap').hidden=true;
-  renderPackSel();renderReview();renderWords();if(lmode==='write'&&!(document.activeElement&&document.activeElement.id==='wIn'))renderWrite();if(lmode==='gram'&&!(document.activeElement&&/^g(In|Verb|Tense)$/.test(document.activeElement.id)))renderGram();
+  $('#review').hidden=lmode!=='flash';$('#dirWrap').hidden=lmode!=='flash';$('#writeBox').hidden=lmode!=='write';$('#gramBox').hidden=lmode!=='gram';$('#foldBox').hidden=lmode!=='fold';$('#areaLingue').classList.toggle('folding',lmode==='fold'&&FS.step!=='setup');if(lmode==='gram')$('#packWrap').hidden=true;
+  renderPackSel();renderReview();renderWords();if(lmode==='fold')renderFold();if(lmode==='write'&&!(document.activeElement&&document.activeElement.id==='wIn'))renderWrite();if(lmode==='gram'&&!(document.activeElement&&/^g(In|Verb|Tense)$/.test(document.activeElement.id)))renderGram();
   const all=dueCards('it').length+dueCards('fr').length,si=streak('it'),sf=streak('fr'),st=si||sf?' · streaks IT '+si+' · FR '+sf:'';
   $('#langToday').textContent=(S.cards.length?(all?all+' card'+(all>1?'s':'')+' due today':'All caught up today'):'Italian & French flashcards')+st;
 }
@@ -1902,6 +1948,125 @@ function renderWrite(){
 
 /* ---------- Invest ---------- */
 let fmpKey=null,avKey=null,keyLoaded=false,invBusy=false,showKeys=false;
+/* ---------- Lingue: Fold mode (v5.15.0) — the paper method: study two columns, fold one away and write it, fold again and write back ---------- */
+// English meanings: any listed meaning counts; "to", articles, and bracketed notes are optional
+const mean=s=>normW(s).replace(/^(to|the|a|an)\s+/,'');
+function gradeMean(input,target){
+  if(!normW(input))return 'bad';
+  const u=mean(input),opts=[];
+  target.split(/[;,]/).forEach(p=>{opts.push(mean(p.replace(/\(.*?\)/g,' ')),mean(p.replace(/[()]/g,'')))});
+  opts.push(mean(target));
+  let best='bad';
+  for(const o of opts){if(!o)continue;if(o===u)return 'good';
+    const m=Math.max(o.length,u.length);if(m>4&&1-lev(u,o)[u.length][o.length]/m>=.8)best='ok'}
+  return best}
+// torn edge: ripped ring holes along the top, a slightly uneven cut elsewhere
+{let sd=7;const R=(a,b)=>{sd=(sd*16807)%2147483647;return +(a+(b-a)*sd/2147483647).toFixed(1)};let css='';
+for(let k=0;k<4;k++){const p=[],H=8,w=100/H;
+  for(let h=0;h<H;h++){const x=h*w,c=x+w/2,open=R(0,1)>.25,d=R(11,14);
+    p.push([x,R(3,7)],[x+w*R(.1,.18),R(1,6)],[c-w*.27,R(2,6)]);
+    if(open)p.push([c-w*.2,7],[c-w*.27,d-3],[c-w*.14,d],[c+w*.1,d+.6],[c+w*.25,d-2.5],[c+w*.2,6.5]);
+    else p.push([c-w*.1,R(6,9)],[c+w*.12,R(3,8)]);
+    p.push([c+w*.29,R(1,6)],[x+w*.92,R(3,8)])}
+  p.push([100,5]);let q=p.map(([x,y])=>x.toFixed(2)+'% '+y+'px');
+  if(k===3)for(let i=1;i<24;i++)q.push(`calc(100% - ${R(0,1.6)}px) ${i*4}%`);
+  for(let i=20;i>=0;i--)q.push(i*5+'% '+`calc(100% - ${i%20?R(0,1.8):1}px)`);
+  if(k===0)for(let i=23;i>0;i--)q.push(`${R(0,1.6)}px ${i*4}%`);
+  css+=`#foldBox .k${k}{clip-path:polygon(${q.join(',')})}`}
+const e=document.createElement('style');e.textContent=css;document.head.append(e)}
+const FKEY='excelsior-fold'; // the sheet in progress is kept on this device only; results go into S as usual
+let FS={size:10,step:'setup'},foBusy=false,foSig='';
+try{const x=JSON.parse(localStorage.getItem(FKEY));if(x&&x.step)FS=x;if(FS.step!=='setup'){lmode='fold';lang=FS.sl}}catch(e){}
+const foSave=()=>{try{localStorage.setItem(FKEY,JSON.stringify(FS))}catch(e){}};
+const foN=()=>LN[FS.sl||lang],foBig=x=>x.length>24?' f-lg':'',foHd=t=>`<div class="f-hd"><span>${t}</span></div>`;
+function foNew(rows){
+  if(!rows){const due=new Set(poolDue().map(c=>c.id)),wt=c=>{const sc=c.wS==null?5:c.wS;return (1+Math.pow(10-sc,1.5))*(due.has(c.id)?1.5:1)};
+    rows=poolCards().map(c=>({c,k:-Math.log(Math.random()||1e-9)/wt(c)})).sort((a,b)=>a.k-b.k).slice(0,FS.size).map(x=>x.c);FS.sl=lang}
+  if(!rows.length)return;
+  FS={size:FS.size,sl:FS.sl,id:Date.now(),step:'study',xp:0,rows:rows.map(w=>({id:w.id,f:w.f,b:w.b,a:['',''],p:[0,0],g:[null,null]}))};foGo('study')}
+const foTopH=()=>{const t=document.querySelector('.top');return t?t.offsetHeight:0};
+function foGo(step){FS.step=step;foSave();renderLang();foScroll()}
+function foScroll(sm){const y=$('#foldBox').getBoundingClientRect().top+scrollY-foTopH();window.scrollTo({top:Math.max(0,FS.step==='setup'?0:y),behavior:sm?'smooth':'auto'})}
+// Spaced repetition: writing the word moves its next date. A right answer only stretches the gap when the word was due, so many sheets in one day don't push it far away.
+function foSched(c,q,pts){const t=today();
+  if(!(q==='good'&&c.due>t)){const n=nextInt(c,q);c.ease=Math.max(1.3,(c.ease||2.5)+({again:-.2,hard:-.15,good:0})[q]);c.int=n;c.due=addDays(t,n<1?0:n)}
+  c.reps=(c.reps||0)+1;c.wS=c.wS==null?pts:Math.round((c.wS+pts)*5)/10;c.u=Date.now()}
+function foLog(pts){logRev(FS.sl);const t=today();S.revLog[t]=(S.revLog[t]||0)+1;foPts(pts);FS.xp+=1+pts/5}
+function foPts(pts){const t=today();S.writeLog=S.writeLog||{};S.writeLog[t]=(S.writeLog[t]||0)+pts;const ks=Object.keys(S.writeLog).sort();while(ks.length>120)delete S.writeLog[ks.shift()]}
+function foCheck(f){
+  FS.rows.forEach(r=>{const c=S.cards.find(x=>x.id===r.id);let pts;
+    if(!f){pts=gradeWrite(r.a[0],r.f).pts;r.g[0]=pts>=8?'good':pts>=3?'ok':'bad'}
+    else{r.g[1]=gradeMean(r.a[1],r.b);pts=r.g[1]==='good'?10:r.g[1]==='ok'?6:0}
+    if(r.p[f])pts=Math.min(pts,3);
+    if(r.a[f].trim())foLog(pts);
+    if(!c)return;
+    if(!f)foSched(c,r.p[0]||r.g[0]==='bad'?'again':r.g[0]==='ok'?'hard':'good',pts);
+    else if(r.p[1]||r.g[1]==='bad'){r.pre={int:c.int,due:c.due};c.int=0;c.due=today();c.u=Date.now()}}); // the meaning was missed: back in today's reviews
+  FS.step='c'+f;foSave();commit();foScroll()}
+function foOwn(r){if(!r||r.g[1]==='good')return;const was=r.g[1]==='ok'?6:0;r.g[1]='good';r.own=1;
+  if(!r.p[1]){foPts(10-was);FS.xp+=(10-was)/5;const c=S.cards.find(x=>x.id===r.id);if(c&&r.pre){c.int=r.pre.int;c.due=r.pre.due;c.u=Date.now()}}
+  foSave();foSig='';commit()}
+const foRight=f=>FS.rows.filter(r=>r.g[f]==='good'&&!r.p[f]).length;
+const foWeak=()=>FS.rows.filter(r=>r.p[0]||r.p[1]||r.g[0]!=='good'||r.g[1]!=='good');
+const foChk=f=>{const b=FS.rows.filter(r=>!r.a[f].trim()).length;return b?`Check column · ${b} blank`:'Check column'};
+const foPlain=(n,k)=>foHd(n)+FS.rows.map(r=>`<div class="f-cell${foBig(r[k])}">${esc(r[k])}</div>`).join('');
+const foEmpty=n=>foHd(n)+FS.rows.map(()=>'<div class="f-cell"></div>').join('');
+function foRes(r,f,i){const t=f?r.b:r.f,g=r.g[f],a=r.a[f].trim();
+  if(g==='good')return `<div class="f-cell f-res${foBig(t)}"><b class="good"><i>✓</i> ${esc(a||t)}</b>${r.own&&f?'<span class="small">you marked it right</span>':r.p[f]?'<span class="small">peeked</span>':''}</div>`;
+  return `<div class="f-cell f-res${foBig(t)}">${a?`<span class="f-ln"><s>${esc(a)}</s>${f?`<button type="button" data-act="fo-own" data-i="${i}">I was right</button>`:''}</span>`:'<span class="small">left blank</span>'}<b>${!f&&g==='ok'?diffHtml(a,t):esc(t)}</b></div>`}
+function foSheet(f,done){const cue=f?'f':'b',ans=f?'b':'f',cn=f?foN():'English',an=f?'English':foN(),last=FS.rows.length-1;
+  return `<div class="f-sheet"><div class="f-win"><div class="f-track"><div class="f-col k${f+1}">${foHd(cn)}${FS.rows.map((r,i)=>done?`<div class="f-cell${foBig(r[cue])}">${esc(r[cue])}</div>`:`<button type="button" class="f-cell${foBig(r[cue])}${r.p[f]?' f-pk':''}" data-peek="${i}" aria-label="${esc(r[cue])}. Hold to peek">${esc(r[cue])}</button>`).join('')}</div>
+  <div class="f-col k${f+2}">${foHd(an)}${FS.rows.map((r,i)=>done?foRes(r,f,i):`<div class="f-cell f-blank"><input id="fo${i}" data-fo="${i}" value="${esc(r.a[f])}" aria-label="${an} for ${esc(r[cue])}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="${i<last?'next':'done'}"><div class="f-peek${foBig(r[ans])}" id="fp${i}" aria-live="polite"></div></div>`).join('')}</div></div></div></div>`}
+const foHead=(n,t,d)=>`<div class="row" style="align-items:center"><h2 style="margin:0">${t}</h2><button type="button" class="link" data-act="fo-leave">Leave sheet</button></div><div class="f-steps" role="img" aria-label="Step ${n} of 3">${[1,2,3].map(i=>`<i class="${i<=n?'d':''}"></i>`).join('')}</div><p class="small muted">${d}</p>`;
+const foStrip=(a,b,c)=>`<div class="f-sheet"><div class="f-win"><div class="f-track" id="foTrk">${a}${b}${c}</div></div></div>`;
+function renderFold(){const box=$('#foldBox'),s=FS.step;if(!box)return;
+  if(s!=='setup'){const sig=FS.id+s;if(sig===foSig)return;foSig=sig}else foSig=''; // a sync in the background must not redraw a sheet being written
+  box.style.setProperty('--ftop',foTopH()+'px');
+  if(s==='setup'){const n=poolCards().length;
+    box.innerHTML=!n&&!FS.back?`<div class="empty" style="margin-top:12px">Add some ${LN[lang]} words first, then fold a sheet here.</div>`:
+    `<div class="flash"><p class="small muted">Fold mode · ${LN[lang]}</p><div class="w" style="font-size:22px">Study, fold, write it back</div><p class="small muted">Study both columns, fold the ${LN[lang]} away and write it from the English. Then fold again and write the English.</p>
+    <p class="small" style="font-weight:600;margin:14px 0 6px">Words on the sheet</p><div class="subtabs" style="margin:0" role="group">${[10,15,20].map(z=>`<button type="button" data-act="fo-size" data-v="${z}" class="${FS.size===z?'on':''}">${z}</button>`).join('')}</div>
+    ${FS.back?`<button type="button" class="btn" data-act="fo-resume">Continue your ${foN()} sheet</button>`:''}${n?`<button type="button" class="${FS.back?'ghost':'btn'}" ${FS.back?'style="width:100%;margin-top:8px"':''} data-act="fo-new">New sheet${n<FS.size?` · ${n} word${n>1?'s':''}`:''}</button>`:''}</div>`}
+  else if(s==='study')box.innerHTML=foHead(1,'Study the pairs',`Read both columns. When you’re ready, fold the ${foN()} away.`)+foStrip(`<div class="f-col f-flap k0">${foPlain(foN(),'f')}</div>`,`<div class="f-col k1">${foPlain('English','b')}</div>`,`<div class="f-col k2">${foEmpty(foN())}</div>`)+`<button type="button" class="btn" data-act="fo-fold" data-v="w0">Fold the ${foN()} away</button>`;
+  else if(s==='w0'||s==='w1'){const f=+s[1];
+    box.innerHTML=foHead(f+2,'Write the '+(f?'English':foN()),'Forgot one? Hold the word on the left to peek.')+(f?'':`<div class="f-bar">${ACC[FS.sl].map(a=>`<button type="button" data-act="fo-acc" data-v="${a}">${a}</button>`).join('')}</div>`)+foSheet(f)+`<button type="button" class="btn" data-act="fo-check" id="foChk">${foChk(f)}</button>`}
+  else if(s==='c0')box.innerHTML=foHead(2,`${foRight(0)} of ${FS.rows.length} from memory`,'Misspellings are corrected here, so the next fold uses the right word.')+foStrip(`<div class="f-col f-flap k1">${foPlain('English','b')}</div>`,`<div class="f-col k2" id="foMid">${foHd(foN())}${FS.rows.map((r,i)=>foRes(r,0,i)).join('')}</div>`,`<div class="f-col k3">${foEmpty('English')}</div>`)+`<button type="button" class="btn" data-act="fo-fold" data-v="w1">Fold the English away</button>`;
+  else if(s==='c1')box.innerHTML=foHead(3,`${foRight(1)} of ${FS.rows.length} from memory`,'If you wrote another correct meaning, tap “I was right”.')+foSheet(1,true)+`<button type="button" class="btn" data-act="fo-done">See result</button>`;
+  else{const w=foWeak(),n=FS.rows.length;
+    box.innerHTML=`<h2 style="margin-top:14px">Sheet complete · +${Math.round(FS.xp)} XP</h2><div class="stats"><div><b>${foRight(0)}/${n}</b><span>into ${foN()}</span></div><div><b>${foRight(1)}/${n}</b><span>into English</span></div><div><b>${FS.rows.filter(r=>r.p[0]||r.p[1]).length}</b><span>peeked</span></div></div>
+    ${w.length?`<h2 style="font-size:17px">Words to repeat</h2>${w.map(r=>`<div class="f-miss"><b>${esc(r.f)}${spk(r.f,FS.sl)}</b><span>${esc(r.b)}</span><span class="small muted">${[0,1].map(f=>r.p[f]?'peeked at the '+(f?'English':foN()):r.g[f]!=='good'?'missed the '+(f?'English':foN()):'').filter(Boolean).join(', ')}</span></div>`).join('')}<button type="button" class="btn" data-act="fo-again">New sheet with ${w.length===1?'this word':`these ${w.length} words`}</button>`:`<p style="margin-top:14px">Every word right both ways, with no peeking.</p>`}
+    <button type="button" class="${w.length?'ghost':'btn'}" style="width:100%;margin-top:8px" data-act="fo-new">New sheet, fresh words</button><button type="button" class="ghost" style="width:100%;margin-top:8px" data-act="fo-home">Back to Lingue</button>`}
+}
+function foFold(next){if(foBusy)return;foBusy=true;const id=FS.id,from=FS.step;
+  if(next==='w1')$('#foMid').innerHTML=foPlain(foN(),'f'); // only the correct words stay on the sheet
+  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,up=$('.f-sheet').getBoundingClientRect().top<foTopH();if(up)foScroll(!calm);
+  setTimeout(()=>{const t=$('#foTrk');if(t)t.classList.add('f-go');setTimeout(()=>{foBusy=false;if(FS.id!==id||FS.step!==from)return;foGo(next);const i=$('#fo0');if(i)i.focus({preventScroll:true})},calm||!t?0:800)},up&&!calm?350:0)}
+function foAct(a,b){const v=b.dataset.v;
+  if(foBusy)return;
+  if(a==='fo-size'){FS.size=+v;foSave();renderFold()}
+  else if(a==='fo-new'){if(FS.step==='res')lang=FS.sl;foNew()}
+  else if(a==='fo-again')foNew(foWeak());
+  else if(a==='fo-leave'){FS.back=FS.step;foGo('setup')}
+  else if(a==='fo-resume'){const x=FS.back;FS.back='';lang=FS.sl;foGo(x)}
+  else if(a==='fo-home'){FS={size:FS.size,step:'setup'};foGo('setup')}
+  else if(a==='fo-fold')foFold(v);
+  else if(a==='fo-check')foCheck(+FS.step[1]);
+  else if(a==='fo-own')foOwn(FS.rows[+b.dataset.i]);
+  else if(a==='fo-done')foGo('res');
+  else if(a==='fo-acc'){const i=document.activeElement;if(i&&i.dataset.fo!=null){i.setRangeText(v,i.selectionStart,i.selectionEnd,'end');i.dispatchEvent(new Event('input',{bubbles:true}))}}}
+document.addEventListener('input',e=>{const i=e.target.dataset&&e.target.dataset.fo;if(i==null)return;const f=+FS.step[1];FS.rows[i].a[f]=e.target.value;foSave();$('#foChk').textContent=foChk(f)});
+document.addEventListener('keydown',e=>{const t=e.target,d=t.dataset||{};
+  if(e.key==='Enter'&&d.fo!=null&&!e.isComposing){e.preventDefault();const n=$('#fo'+(+d.fo+1));if(n)n.focus();else t.blur()}
+  if((e.key===' '||e.key==='Enter')&&d.peek!=null){e.preventDefault();if(!e.repeat)foOpen(+d.peek)}});
+// Peek: a short hold unfolds the answer; letting go or scrolling closes it
+let foTm=0,foOp=null;
+function foOpen(i){foShut();const f=+FS.step[1],r=FS.rows[i],p=$('#fp'+i);if(!p)return;foOp=p;p.textContent=f?r.b:r.f;p.classList.add('f-op');r.p[f]=1;foSave();$(`[data-peek="${i}"]`).classList.add('f-pk')}
+function foShut(){clearTimeout(foTm);if(foOp){const o=foOp;foOp=null;o.classList.remove('f-op');setTimeout(()=>{if(foOp!==o)o.textContent=''},230)}}
+document.addEventListener('mousedown',e=>{if(e.target.closest&&e.target.closest('[data-peek],[data-act=fo-acc]'))e.preventDefault()}); // keeps the keyboard open
+document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('[data-peek]');if(!b)return;clearTimeout(foTm);foTm=setTimeout(()=>foOpen(+b.dataset.peek),180)});
+['pointerup','pointercancel','keyup','blur'].forEach(x=>window.addEventListener(x,foShut));
+document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('[data-peek]'))e.preventDefault()});
+
 const FMP='https://financialmodelingprep.com/stable/';
 const isUK=s=>/\.L$/i.test(s);
 const isUS=(c)=>!c||/NYSE|NASDAQ|AMEX|NYSEARCA|BATS|CBOE|OTC/i.test(c.exchange||'')||(!c.exchange&&!isUK(c.sym||''));
@@ -3500,6 +3665,7 @@ document.addEventListener('click',e=>{
   else if(a==='do-import'){if(!pending)return;const old=S;S=Object.assign(defaults(),pending);S.mt={};const now=Date.now();scalarKeys(S).forEach(k=>S.mt[k]=now);snapNow();pending=null;$('#impConfirm').hidden=true;commit();toast('Backup restored',()=>{S=old;commit()})}
   else if(a==='lang'){lang=b.dataset.v;queue=[];cur=null;sessionDone=0;gcur=null;gq=[];gDone=0;renderLang()}
   else if(a==='start-rev'){startReview(!!b.dataset.x)}
+  else if(/^fo-/.test(a))foAct(a,b);
   else if(a==='show-ans'){shown=true;renderReview();if(cur&&S.ttsAuto&&S.langDir==='b')say(cur.f,cur.lang)}
   else if(a==='rate'){rate(b.dataset.v)}
   else if(a==='lmode'){lmode=b.dataset.v;wcur=null;wq=[];wDone=0;gcur=null;gq=[];gDone=0;renderLang()}
