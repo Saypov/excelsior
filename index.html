@@ -176,6 +176,18 @@ button{font:600 15px Inter,sans-serif;min-height:44px;border-radius:10px;border:
 .cat{margin:8px 0}.cat .row{font-size:14px}
 .empty{padding:18px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);text-align:center;font-size:15px}
 .fig{position:relative;min-height:200px;margin-top:8px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+/* Training (v5.18.0): green = today's open workout, orange = editing an old one */
+.wpast{margin-top:40px;border-top:1px solid var(--line)}.wpast h2{margin-top:22px}.wpast .link{margin-top:14px}
+#woNow{margin-top:14px}#woNow h2{margin:0}#woNow .card,[data-skin] #woNow .card{padding:16px}
+#v-fitness .wnow,[data-skin] #v-fitness .wnow{border:2px solid var(--wgo)}#v-fitness{--wgo:light-dark(#067a42,#00d26a);--wed:light-dark(#b45309,#ff9f2e)}
+.wok{color:var(--wgo);font-weight:600;font-size:13px;white-space:nowrap}
+.wdot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--wgo);margin-right:7px;animation:wpulse 1.8s infinite}@keyframes wpulse{50%{opacity:.25}}
+.wline{display:flex;width:100%;text-align:left;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;font-weight:400;background:none;border:1px solid var(--line);height:auto;padding:10px 12px}
+#woList .card.wold,[data-skin] #woList .card.wold{background:none;border:1px solid var(--line)}.wold p{color:var(--muted)}.wold p b{color:var(--ink)}
+.wdots{border:0;background:none;font-size:22px;letter-spacing:1px;padding:0 6px;min-width:44px;color:var(--muted)}
+#woList .card.wedit,[data-skin] #woList .card.wedit{border:2px solid var(--wed);padding:0 14px 14px;scroll-margin-top:80px;overflow:clip}
+.wbn{margin:0 -14px 12px;padding:10px 14px;background:var(--wed);color:light-dark(#fff,#1a0f00);font-weight:700}
+@media (prefers-reduced-motion:reduce){.wdot{animation:none}}
 .wo h3{font-size:15px;margin:0}
 .wo p{font-size:14px;margin-top:4px}
 .acts{display:flex;gap:4px;justify-content:flex-end;margin-top:6px}
@@ -455,18 +467,8 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 
 <section class="view" id="v-fitness">
   <div class="pad">
-    <h1 style="margin-top:22px" id="woTitle">Log a workout</h1>
-    <form data-form="wo">
-      <label for="woDate">Date</label>
-      <input type="date" id="woDate">
-      <div id="exRows"></div>
-      <button type="button" class="ghost" style="width:100%;margin-top:10px" data-act="add-ex">+ Add exercise</button>
-      <label for="woNote">Overall notes</label>
-      <textarea id="woNote" placeholder="How did the session go overall?"></textarea>
-      <p class="msg" id="woMsg"></p>
-      <button class="btn" type="submit" id="woSave">Save workout</button>
-      <button type="button" class="link" id="woCancel" data-act="cancel-edit" hidden>Cancel editing</button>
-    </form>
+    <h1 style="margin-top:22px">Training</h1>
+    <div id="woNow"></div>
     <datalist id="exlist"></datalist>
 
     <h2>Body weight</h2>
@@ -475,10 +477,9 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
     <h2>Progress</h2>
     <div id="progWrap"></div>
 
-    <div class="row"><h2>History</h2>
-      <label class="small muted" style="margin:28px 0 10px;display:flex;align-items:center;gap:8px;font-weight:500">Weekly goal
-        <select id="weekGoal" style="width:80px;min-height:40px;padding:6px 28px 6px 12px;background-position:right 9px center;background-size:12px"></select></label>
-    </div>
+    <div class="wpast"><div class="row"><h2>Past workouts</h2><button type="button" class="link" data-act="wo-older">+ Log an older one</button></div>
+      <label class="small muted" style="margin:0 0 10px;display:flex;align-items:center;gap:8px;font-weight:500">Weekly goal
+        <select id="weekGoal" style="width:80px;min-height:40px;padding:6px 28px 6px 12px;background-position:right 9px center;background-size:12px"></select></label></div>
     <div id="woList"></div>
   </div>
 </section>
@@ -887,7 +888,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
         <div class="grid2" style="margin-top:8px"><button class="btn" style="margin:0;background:var(--hot);border-color:var(--hot)" data-act="do-import">Replace</button><button class="ghost" data-act="cancel-import">Cancel</button></div>
       </div>
     </div>
-    <p class="small muted" style="margin:16px 0">Excelsior · v5.17.1 · Sarò il migliore</p>
+    <p class="small muted" style="margin:16px 0">Excelsior · v5.18.0 · Sarò il migliore</p>
   </div>
 </section>
 </main>
@@ -1225,11 +1226,11 @@ function debtInfo(x){
   return {paid,left,done:left<=0.004,dl:x.due?days(today(),x.due):null};
 }
 function xpInfo(){
-  const xp=S.workouts.length*25+S.expenses.length*2+sum(Object.values(S.revLog))+Math.round(sum(Object.values(S.writeLog||{}))/5)+sum(S.plans,p=>p.contribs.length*10)+sum(S.debts,d=>d.pays.length*10+(debtInfo(d).done?30:0));
+  const xp=S.workouts.filter(w=>w.ex.length).length*25+S.expenses.length*2+sum(Object.values(S.revLog))+Math.round(sum(Object.values(S.writeLog||{}))/5)+sum(S.plans,p=>p.contribs.length*10)+sum(S.debts,d=>d.pays.length*10+(debtInfo(d).done?30:0));
   const lvl=Math.floor(Math.sqrt(xp/40))+1,lo=40*(lvl-1)**2,hi=40*lvl**2;
   return {xp,lvl,name:LV[Math.min(lvl-1,LV.length-1)],pct:(xp-lo)/(hi-lo)*100,toNext:hi-xp};
 }
-const sortedWo=()=>S.workouts.slice().sort((a,b)=>b.d.localeCompare(a.d)||(b.t||0)-(a.t||0));
+const sortedWo=()=>S.workouts.filter(w=>w.ex.length).sort((a,b)=>b.d.localeCompare(a.d)||(b.t||0)-(a.t||0));
 function weekDays(){
   const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));
   return Array.from({length:7},(_,i)=>{const x=new Date(d);x.setDate(d.getDate()+i);return iso(x)});
@@ -1271,7 +1272,7 @@ function renderToday(){try{applyTodayLayout();renderTodaySettings()}catch(e){}if
       ${lo>0&&ps.length?`<label for="meSel">Put it towards a planned payment?</label><div class="inline" style="margin-top:4px"><select id="meSel">${ps.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select><button class="ghost" data-act="me-put" data-v="${lm}">Put</button></div>`:''}
       <button class="btn" data-act="me-ok" data-v="${lm}">Keep in pot</button>`;
   }else $('#monthEnd').hidden=true;
-  const wd=weekDays(),done=new Set(S.workouts.map(w=>w.d));
+  const wd=weekDays(),done=new Set(S.workouts.filter(w=>w.ex.length).map(w=>w.d));
   const n=wd.filter(d=>done.has(d)).length;
   $('#weekCount').textContent=n+' / '+S.weekGoal+(n>=S.weekGoal?' · goal hit':'');
   $('#week').innerHTML=wd.map((d,i)=>`<div class="day${done.has(d)?' done':''}${d===t?' now':''}">${'MTWTFSS'[i]}<b></b></div>`).join('');
@@ -1294,14 +1295,14 @@ function renderToday(){try{applyTodayLayout();renderTodaySettings()}catch(e){}if
 }
 
 /* ---------- Training ---------- */
-let draft=[],editingId=null,woShown=15;
+let woEd=null,woMenu='',woOpen=0,woSig='',woT=0,woShown=15; // woEd = the old workout being edited; today's open workout is S.liveWo
 const blank=()=>({name:'',sets:'',unit:'reps',feel:null,note:''});
 const parseSets=s=>String(s).split(/[^0-9.]+/).map(Number).filter(n=>n>0);
 const isHold=n=>/hold|l-sit|plank|lean/i.test(n);
-function hint(name){
+function hint(name,ed){
   const n=name.trim().toLowerCase();if(!n)return '';
   for(const w of sortedWo()){
-    if(w.id===editingId)continue;
+    if(ed?w.id===ed.id||w.d>ed.d:S.liveWo&&w.id===S.liveWo.id)continue;
     const e=w.ex.find(x=>x.name.toLowerCase()===n);
     if(e)return `Last time (${short(w.d)}): <b>${e.sets.join(' · ')}</b> ${e.unit}${e.feel?' · felt '+e.feel:''}${e.note?'<br>Note: '+esc(e.note):''}`;
   }
@@ -1330,25 +1331,80 @@ function renderWeight(){const box=$('#wtBox');if(!box)return;S.weights=S.weights
     <div class="subtabs" style="grid-template-columns:1fr 1fr 1fr;margin-top:14px" role="group">${[[30,'30 days'],[90,'90 days'],[0,'All']].map(o=>`<button type="button" data-act="wt-range" data-v="${o[0]}" class="${wtRange===o[0]?'on':''}">${o[1]}</button>`).join('')}</div>`:''}
     ${chart}
     ${ws.length?`<details style="margin-top:10px"><summary class="small">Recent entries</summary><ul class="list">${ws.slice(-14).reverse().map(w=>`<li class="li"><span>${short(w.d)}</span><span style="display:flex;align-items:center;gap:4px"><span class="amt">${w.kg.toFixed(1)} kg</span><button class="x" data-act="del-wt" data-id="${w.id}" aria-label="Delete entry">×</button></span></li>`).join('')}</ul></details>`:''}`}
-function renderDraft(){
-  $('#exRows').innerHTML=draft.map((r,i)=>`<div class="ex">
-    <div class="exhead"><input list="exlist" data-f="name" data-i="${i}" placeholder="Exercise, e.g. Pull-ups" value="${esc(r.name)}" aria-label="Exercise" autocomplete="off">
-    <button type="button" class="x" data-act="rm-ex" data-i="${i}" aria-label="Remove exercise">×</button></div>
-    <div class="exrow"><input data-f="sets" data-i="${i}" placeholder="Each set, e.g. 8 8 6" value="${esc(r.sets)}" aria-label="Reps or seconds per set" autocomplete="off">
-    <select data-f="unit" data-i="${i}" aria-label="Unit"><option value="reps"${r.unit==='reps'?' selected':''}>reps</option><option value="sec"${r.unit==='sec'?' selected':''}>sec</option></select></div>
-    <div class="seg" role="group" aria-label="Compared with usual">${FEELS.map(f=>`<button type="button" data-act="feel" data-i="${i}" data-v="${f[0]}" class="${r.feel===f[0]?'on':''}">${f[1]}</button>`).join('')}</div>
-    <input data-f="note" data-i="${i}" placeholder="Note for this exercise (optional)" value="${esc(r.note||'')}" aria-label="Note for this exercise" autocomplete="off" style="margin-top:8px">
-    <p class="hint" id="hint${i}">${hint(r.name)}</p></div>`).join('');
-  $('#woTitle').textContent=editingId?'Edit workout':'Log a workout';
-  $('#woSave').textContent=editingId?'Save changes':'Save workout';
-  $('#woCancel').hidden=!editingId;
-}
-function resetForm(){draft=[blank()];editingId=null;$('#woDate').value=today();$('#woNote').value='';$('#woMsg').textContent='';renderDraft()}
+/* v5.18.0: today's workout is kept as typed in S.liveWo (synced, newest wins) and mirrored into S.workouts under the same id
+   as soon as one exercise has sets, so charts, the week and XP count it once. Finishing only clears S.liveWo. */
+const WO_IDLE=6*3600e3;
+const woGood=w=>w.ex.map(r=>({name:r.name.trim(),sets:parseSets(r.sets),unit:r.unit||'reps',feel:r.feel||null,note:(r.note||'').trim()})).filter(e=>e.name&&e.sets.length);
+const woRaw=w=>({id:w.id,d:w.d,note:w.note||'',ex:w.ex.map(x=>({name:x.name,sets:x.sets.join(' '),unit:x.unit||'reps',feel:x.feel||null,note:x.note||''}))});
+const woAgo=d=>{const n=Math.round((pd(today())-pd(d))/864e5);return n<0?'upcoming':n<1?'today':n===1?'yesterday':n+' days ago'},woDay=d=>pd(d).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+function woPut(){const c=S.liveWo;if(!c)return;const ex=woGood(c),i=S.workouts.findIndex(x=>x.id===c.id);
+  if(ex.length){const w={id:c.id,d:c.d,ex,note:(c.note||'').trim(),t:c.t0,u:Date.now()};if(i>=0)S.workouts[i]=w;else S.workouts.push(w)}
+  else if(i>=0)S.workouts[i]=Object.assign({},S.workouts[i],{ex:[],u:Date.now()})}
+function woTouch(){const c=S.liveWo;if(!c)return;c.t=Date.now();S.mt=S.mt||{};S.mt.liveWo=c.t;woSig=woKey(); // stamped at once, so a sync landing mid-word can't bring back older text
+  const s=$('#woSv');if(s)s.textContent='Saving…';clearTimeout(woT);woT=setTimeout(woFlush,400)}
+function woFlush(){clearTimeout(woT);if(!woT)return;woT=0;woPut();commit();const s=$('#woSv');if(s)s.textContent='Saved ✓'}
+window.addEventListener('pagehide',woFlush);document.addEventListener('visibilitychange',()=>{if(document.hidden)woFlush();else woIdle()});setInterval(()=>woIdle(),60000);
+function woIdle(){const c=S.liveWo;if(c&&!woT&&Date.now()-(c.t||0)>WO_IDLE)woFinish(true)}
+function woFinish(auto){woFlush();const c=S.liveWo;if(!c)return;const g=woGood(c),left=c.ex.filter(e=>e.name.trim()||parseSets(e.sets).length).length-g.length;
+  if(!g.length&&!auto){toast('Add at least one exercise with its sets, e.g. 8 8 6');return}
+  woPut();S.liveWo=null;if(!g.length){const i=S.workouts.findIndex(x=>x.id===c.id);if(i>=0){S.workouts.splice(i,1);S.del=S.del||{};S.del[c.id]=Date.now()}}
+  commit();if(g.length)toast(auto?'Workout closed after 6 hours without changes':'Workout finished'+(c.at?' · +25 XP':'')+(left>0?` · ${left} without sets left out`:''))}
+const exForm=(r,i,w)=>`<div class="ex">
+    <div class="exhead"><input list="exlist" data-wf="name" data-w="${w}" data-i="${i}" placeholder="Exercise, e.g. Pull-ups" value="${esc(r.name)}" aria-label="Exercise" autocomplete="off">
+    <button type="button" class="x" data-act="wo-rm" data-w="${w}" data-i="${i}" aria-label="Remove exercise">×</button></div>
+    <div class="exrow"><input data-wf="sets" data-w="${w}" data-i="${i}" placeholder="Each set, e.g. 8 8 6" value="${esc(r.sets)}" aria-label="Reps or seconds per set" autocomplete="off">
+    <select data-wf="unit" data-w="${w}" data-i="${i}" aria-label="Unit"><option value="reps"${r.unit==='reps'?' selected':''}>reps</option><option value="sec"${r.unit==='sec'?' selected':''}>sec</option></select></div>
+    <div class="seg" role="group" aria-label="Compared with usual">${FEELS.map(f=>`<button type="button" data-act="wo-feel" data-w="${w}" data-i="${i}" data-v="${f[0]}" class="${r.feel===f[0]?'on':''}">${f[1]}</button>`).join('')}</div>
+    <input data-wf="note" data-w="${w}" data-i="${i}" placeholder="Note for this exercise (optional)" value="${esc(r.note||'')}" aria-label="Note for this exercise" autocomplete="off" style="margin-top:8px">
+    <p class="hint" id="wh-${w}-${i}">${hint(r.name,w==='ed'?woEd:null)}</p></div>`;
+const woFlat=c=>c&&[c.id,c.d,c.at,c.note,c.ex.map(e=>[e.name,e.sets,e.unit,e.feel,e.note])]; // field order differs after a sync, so compare values
+const woKey=()=>JSON.stringify([woFlat(S.liveWo),woOpen,today(),S.workouts.filter(w=>w.d===today()&&!(S.liveWo&&w.id===S.liveWo.id)).map(woFlat),woMenu]);
+const woFeel=f=>f?` <span class="tag${f==='harder'?' feel-h':f==='easier'?' feel-e':''}">${f}</span>`:'';
+function renderNow(){const k=woKey();if(k===woSig)return;woSig=k;const c=S.liveWo,b=$('#woNow'),td=sortedWo().filter(w=>w.d===today()&&w.ex.length&&!(c&&w.id===c.id));
+  const doneCard=w=>`<div class="card wo"><div class="row" style="align-items:center"><h2>Today’s workout</h2><span style="display:flex;align-items:center"><span class="wok">✓ Finished</span>${woMenu===w.id?`<button type="button" class="link" data-act="del-wo" data-id="${w.id}">Delete</button>`:`<button type="button" class="wdots" data-act="wo-menu" data-id="${w.id}" aria-label="Options for today’s workout">⋯</button>`}</span></div>${woEx(w)}${c?'':`<button type="button" class="ghost" style="width:100%;margin-top:10px" data-act="wo-cont" data-id="${w.id}">Continue this workout</button>`}</div>`;
+  if(!c){b.innerHTML=td.map(doneCard).join('')+(td.length?`<button type="button" class="link" data-act="wo-start">Start another workout</button>`:`<div class="card"><div class="row" style="align-items:center"><h2>Today’s workout</h2><span class="small muted">${woDay(today())}</span></div><p class="small muted" style="margin-top:6px">Everything saves as you type, until you finish.</p><button type="button" class="btn" data-act="wo-start">Start workout</button></div>`);return}
+  woOpen=Math.max(0,Math.min(woOpen,c.ex.length-1));woSig=woKey();
+  b.innerHTML=`<div class="card wnow"><div class="row" style="align-items:center"><h2>${c.d===today()?'Today’s workout':'Current workout'}</h2><span class="wok" id="woSv">Saved ✓</span></div><p class="small muted" style="margin:4px 0 0"><span class="wdot"></span>In progress · ${woDay(c.d)}${c.at?' · started '+c.at:''}</p>
+  ${c.ex.map((e,i)=>{const n=parseSets(e.sets);return i===woOpen?exForm(e,i,'now'):`<button type="button" class="wline" data-act="wo-open" data-i="${i}"><span><b>${esc(e.name||'Unnamed exercise')}</b> <span class="muted">${n.length?n.join(' · ')+' '+e.unit:'no sets yet'}</span>${woFeel(e.feel)}</span><span class="small muted">Open</span></button>`}).join('')}
+  <button type="button" class="ghost" style="width:100%;margin-top:10px" data-act="wo-next">+ Next exercise</button>
+  <label for="woNote">Overall notes</label><textarea id="woNote" data-wf="wnote" data-w="now" placeholder="How did the session go overall?">${esc(c.note||'')}</textarea>
+  <button type="button" class="btn" data-act="wo-finish">Finish workout</button><div style="text-align:center;margin-top:6px"><button type="button" class="link" style="color:var(--bad)" data-act="del-live">Discard workout</button></div></div>`+td.map(doneCard).join('')}
+function woEdCard(){const w=woEd;return `<div class="card wedit" id="woEd"><div class="wbn">${w.nw?'Logging an older workout':`Editing ${woDay(w.d0)} · ${woAgo(w.d0)}`}</div><label for="woEdD">Date</label><input type="date" id="woEdD" max="${today()}" value="${w.d}" data-wf="d" data-w="ed">${w.ex.map((e,i)=>exForm(e,i,'ed')).join('')}
+  <button type="button" class="ghost" style="width:100%;margin-top:10px" data-act="wo-addp">+ Add exercise</button><label for="woEdN">Overall notes</label><textarea id="woEdN" data-wf="wnote" data-w="ed">${esc(w.note||'')}</textarea>
+  <div class="grid2" style="margin-top:12px"><button type="button" class="ghost" data-act="wo-cancel">Cancel</button><button type="button" class="btn" style="margin:0" data-act="wo-save">Save changes</button></div></div>`}
+function renderPast(force){if(woEd&&!force&&$('#woEd'))return; // a sync must not redraw a card being edited
+  const ws=sortedWo().filter(w=>w.d!==today()&&w.ex.length&&!(S.liveWo&&w.id===S.liveWo.id)),n=woShown;
+  if(woEd&&!woEd.nw&&!ws.some(w=>w.id===woEd.id))woEd.nw=1;
+  $('#woList').innerHTML=(woEd&&woEd.nw?woEdCard():'')+(ws.length?ws.slice(0,n).map(w=>woEd&&woEd.id===w.id?woEdCard():woCard(w,true)).join('')+(ws.length>n?'<button class="ghost" style="width:100%;margin-top:10px" data-act="more-wo">Show older workouts</button>':''):woEd?'':'<div class="empty">Finished workouts move here the next day.</div>')}
+const woBusy=()=>{if(!woEd)return false;toast('Save or cancel the workout you’re editing first');const e=$('#woEd');if(e)e.scrollIntoView({behavior:'smooth',block:'start'});return true};
+function woSaveEd(){const ex=woGood(woEd);if(!ex.length){toast('Add at least one exercise with its sets, e.g. 8 8 6');return}
+  const i=S.workouts.findIndex(x=>x.id===woEd.id),o=i>=0?S.workouts[i]:null,w={id:woEd.id,d:woEd.d,ex,note:(woEd.note||'').trim(),t:(o&&o.t)||Date.now(),u:Date.now()};
+  if(i>=0)S.workouts[i]=w;else{S.workouts.push(w);if(S.del)delete S.del[w.id]}woEd=null;commit();renderPast(true);toast(woDay(w.d)+(o?' updated':' added · +25 XP'))}
+function woFocus(q){const i=document.querySelectorAll(q),e=i[i.length-1];if(e)e.focus()}
+function woAct(a,b){const id=b.dataset.id,i=+b.dataset.i,k=b.dataset.w,w=k==='ed'?woEd:S.liveWo;
+  if(a==='wo-start'){if(S.liveWo)return;const n=Date.now();S.liveWo={id:newId(),d:today(),at:new Date(n).toTimeString().slice(0,5),t0:n,t:n,note:'',ex:[blank()]};woOpen=0;woMenu='';commit();woFocus('#woNow [data-wf=name]')}
+  else if(a==='wo-cont'){const x=S.workouts.find(y=>y.id===id);if(!x||S.liveWo)return;S.liveWo=Object.assign(woRaw(x),{at:'',t0:x.t||Date.now(),t:Date.now()});woOpen=S.liveWo.ex.length-1;woMenu='';commit()}
+  else if(a==='wo-open'){woOpen=i;renderNow()}
+  else if(a==='wo-next'){if(!w)return;const l=w.ex[w.ex.length-1];if(!l||l.name.trim()||parseSets(l.sets).length)w.ex.push(blank());woOpen=w.ex.length-1;woTouch();woSig='';renderNow();woFocus('#woNow [data-wf=name]')}
+  else if(a==='wo-rm'){if(!w)return;const x=w.ex.splice(i,1)[0];if(!w.ex.length)w.ex.push(blank());if(k==='ed'){renderPast(true)}else{if(i<woOpen||woOpen>=w.ex.length)woOpen=Math.max(0,woOpen-1);woTouch();woSig='';renderNow()}
+    if(x&&x.name)toast(x.name+' removed',()=>{const c=k==='ed'?woEd:S.liveWo;if(!c||c.id!==w.id)return;if(c.ex.length===1&&!c.ex[0].name&&!c.ex[0].sets)c.ex=[];c.ex.splice(i,0,x);if(k==='ed')renderPast(true);else{woOpen=i;woTouch();woSig='';renderNow()}})}
+  else if(a==='wo-feel'){if(!w||!w.ex[i])return;const e=w.ex[i];e.feel=e.feel===b.dataset.v?null:b.dataset.v;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.v===e.feel));if(k==='now')woTouch()}
+  else if(a==='wo-finish')woFinish();
+  else if(a==='wo-menu'){woMenu=woMenu===id?'':id;renderNow();renderPast()}
+  else if(a==='wo-edit'){if(woBusy())return;const x=S.workouts.find(y=>y.id===id);if(!x)return;woEd=woRaw(x);woEd.d0=x.d;woMenu='';renderPast(true);$('#woEd').scrollIntoView({behavior:'smooth',block:'start'})}
+  else if(a==='wo-older'){if(woBusy())return;woEd={id:newId(),d:addDays(today(),-1),nw:1,note:'',ex:[blank()]};renderPast(true)}
+  else if(a==='wo-addp'){woEd.ex.push(blank());renderPast(true);woFocus('#woEd [data-wf=name]')}
+  else if(a==='wo-cancel'){woEd=null;renderPast(true)}
+  else if(a==='wo-save')woSaveEd()}
+function woDiscard(){clearTimeout(woT);woT=0;const c=S.liveWo;if(!c)return;const i=S.workouts.findIndex(x=>x.id===c.id),w=i>=0?S.workouts.splice(i,1)[0]:null;S.del=S.del||{};S.del[c.id]=Date.now();S.liveWo=null;commit();
+  toast('Workout discarded',()=>{if(S.liveWo)return;delete S.del[c.id];c.t=Date.now();if(w){w.u=c.t;S.workouts.push(w)}S.liveWo=c;commit()})}
+document.addEventListener('input',e=>{const t=e.target,f=t.dataset&&t.dataset.wf;if(!f)return;const k=t.dataset.w,w=k==='ed'?woEd:S.liveWo,i=+t.dataset.i;if(!w)return;
+  if(f==='wnote')w.note=t.value;else if(f==='d'){if(t.value)w.d=t.value}else{const r=w.ex[i];if(!r)return;r[f]=t.value;
+    if(f==='name'){const h=$(`#wh-${k}-${i}`);if(h)h.innerHTML=hint(t.value,k==='ed'?woEd:null);if(isHold(t.value)&&r.unit!=='sec'){r.unit='sec';const u=document.querySelector(`select[data-w="${k}"][data-i="${i}"]`);if(u)u.value='sec'}}}
+  if(k==='now')woTouch()});
+const woEx=w=>w.ex.map(e=>`<p><b>${esc(e.name)}</b> <span class="muted">${e.sets.join(' · ')} ${e.unit}</span>${woFeel(e.feel)}${e.note?`<br><span class="small muted">${esc(e.note)}</span>`:''}</p>`).join('')+(w.note?`<p class="muted">${esc(w.note)}</p>`:'');
 function woCard(w,actions){
-  return `<div class="card wo"><div class="row"><h3>${pd(w.d).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})}</h3><span class="small muted">${w.ex.length} exercise${w.ex.length>1?'s':''}</span></div>
-  ${w.ex.map(e=>`<p><b>${esc(e.name)}</b> <span class="muted">${e.sets.join(' · ')} ${e.unit}</span>${e.feel?` <span class="tag${e.feel==='harder'?' feel-h':e.feel==='easier'?' feel-e':''}">${e.feel}</span>`:''}${e.note?`<br><span class="small muted">${esc(e.note)}</span>`:''}</p>`).join('')}
-  ${w.note?`<p class="muted">${esc(w.note)}</p>`:''}
-  ${actions?`<div class="acts"><button class="link" data-act="edit-wo" data-id="${w.id}">Edit</button><button class="link" data-act="del-wo" data-id="${w.id}">Delete</button></div>`:''}</div>`;
+  return `<div class="card wo${actions?' wold':''}"><div class="row"${actions?' style="align-items:center"':''}><div><h3>${woDay(w.d)}</h3>${actions?`<span class="small muted">${woAgo(w.d)} · ${w.ex.length} exercise${w.ex.length>1?'s':''}</span>`:''}</div>${!actions?`<span class="small muted">${w.ex.length} exercise${w.ex.length>1?'s':''}</span>`:woMenu===w.id?`<span style="white-space:nowrap"><button type="button" class="link" data-act="wo-edit" data-id="${w.id}">Edit</button><button type="button" class="link" style="color:var(--bad)" data-act="del-wo" data-id="${w.id}">Delete</button></span>`:`<button type="button" class="wdots" data-act="wo-menu" data-id="${w.id}" aria-label="Options for ${woDay(w.d)}">⋯</button>`}</div>${woEx(w)}</div>`;
 }
 let progEx='',pts=[];
 function renderFit(){
@@ -1370,8 +1426,7 @@ function renderFit(){
       ${pts.length>1?'<div class="fig"><svg id="chart" role="img" aria-label="Progress chart"></svg></div>':'<p class="hint">Log it once more to see a trend line.</p>'}`;
     const s=$('#chart');if(s)new ResizeObserver(()=>drawChart(s)).observe(s);
   }
-  const ws=sortedWo();
-  $('#woList').innerHTML=ws.length?ws.slice(0,woShown).map(w=>woCard(w,true)).join('')+(ws.length>woShown?'<button class="ghost" style="width:100%" data-act="more-wo">Show older workouts</button>':''):'<div class="empty">Saved workouts show up here.</div>';
+  renderNow();renderPast();
 }
 function drawChart(s){
   const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
@@ -1383,15 +1438,6 @@ function drawChart(s){
   s.innerHTML=grid+`<path d="${line}" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linejoin="round"/>`+dots+
    `<text x="${L}" y="${H-6}" font-size="11" fill="var(--muted)">${short(pts[0].d)}</text><text x="${W-R}" y="${H-6}" text-anchor="end" font-size="11" fill="var(--muted)">${short(pts[pts.length-1].d)}</text>`;
 }
-function saveWo(){
-  const ex=draft.map(r=>({name:r.name.trim(),sets:parseSets(r.sets),unit:r.unit||'reps',feel:r.feel||null,note:(r.note||'').trim()})).filter(e=>e.name&&e.sets.length);
-  if(!ex.length){$('#woMsg').textContent='Add at least one exercise with its sets, e.g. 8 8 6.';return}
-  const w={id:editingId||newId(),d:$('#woDate').value||today(),ex,note:$('#woNote').value.trim(),t:Date.now()};
-  const was=editingId;
-  if(was){const i=S.workouts.findIndex(x=>x.id===was);if(i>=0)S.workouts[i]=w;else S.workouts.push(w)}else S.workouts.push(w);
-  resetForm();commit();toast(was?'Workout updated':'Workout saved · +25 XP');
-}
-
 /* ---------- Money ---------- */
 let sub='spend',expCat='food';
 let editExp=null;
@@ -3811,13 +3857,10 @@ document.addEventListener('click',e=>{
   if(a==='go'){location.hash=b.dataset.to}
   else if(a==='quick-exp'){sub='spend';if(location.hash!=='#money')location.hash='money';else renderMoney(); // v5.13.4: open Spending and jump to the Add expense form
     setTimeout(()=>{renderMoney();const f=document.querySelector('form[data-form=exp]');if(f){f.scrollIntoView({behavior:'smooth',block:'center'});const i=$('#expAmt');if(i)try{i.focus({preventScroll:true})}catch(e){}}},80)}
-  else if(a==='add-ex'){draft.push(blank());renderDraft();const ins=document.querySelectorAll('#exRows input[data-f=name]');ins[ins.length-1].focus()}
-  else if(a==='rm-ex'){draft.splice(i,1);if(!draft.length)draft.push(blank());renderDraft()}
-  else if(a==='feel'){draft[i].feel=draft[i].feel===b.dataset.v?null:b.dataset.v;renderDraft()}
-  else if(a==='cancel-edit'){resetForm()}
-  else if(a==='edit-wo'){const w=S.workouts.find(x=>x.id===id);if(!w)return;editingId=id;draft=w.ex.map(x=>({name:x.name,sets:x.sets.join(' '),unit:x.unit,feel:x.feel,note:x.note||''}));$('#woDate').value=w.d;$('#woNote').value=w.note||'';renderDraft();window.scrollTo(0,0)}
-  else if(a==='del-wo'){if(editingId===id)resetForm();removeWith('workouts',id,'Workout')}
-  else if(a==='more-wo'){woShown+=15;renderFit()}
+  else if(/^wo-/.test(a))woAct(a,b);
+  else if(a==='del-live')woDiscard();
+  else if(a==='del-wo'){if(woEd&&woEd.id===id)woEd=null;woMenu='';removeWith('workouts',id,'Workout')}
+  else if(a==='more-wo'){woShown+=15;renderPast(true)}
   else if(a==='sub'){sub=b.dataset.v;renderMoney();if(sub==='invest')refreshInv(false)}
   else if(a==='cat'){expCat=b.dataset.v;renderMoney()}
   else if(a==='del-wt'){removeWith('weights',id,'Weight entry')}
@@ -3940,18 +3983,7 @@ $('#impFile').addEventListener('change',e=>{
     $('#impConfirm').hidden=false;
   }).catch(()=>toast('That file isn\'t an Excelsior backup'));
 });
-function onDraftInput(e){
-  const t=e.target;if(t.dataset.f==null||t.dataset.i==null)return;
-  const i=+t.dataset.i,r=draft[i];if(!r)return;
-  r[t.dataset.f]=t.value;
-  if(t.dataset.f==='name'){
-    const h=$('#hint'+i);if(h)h.innerHTML=hint(t.value);
-    if(isHold(t.value)&&r.unit!=='sec'){r.unit='sec';const s=document.querySelector(`select[data-i="${i}"]`);if(s)s.value='sec'}
-  }
-}
-document.addEventListener('input',onDraftInput);
 document.addEventListener('change',e=>{
-  onDraftInput(e);
   if(e.target.id==='weekGoal'){S.weekGoal=+e.target.value;commit()}
   if(e.target.id==='progSel'){progEx=e.target.value;renderFit()}
   if(e.target.dataset&&e.target.dataset.catfor){const x=S.expenses.find(y=>y.id===e.target.dataset.catfor);if(x){x.cat=e.target.value;x.u=Date.now();commit()}}
@@ -3969,8 +4001,7 @@ document.addEventListener('change',e=>{
 });
 document.addEventListener('submit',e=>{
   const f=e.target,k=f.dataset.form;if(!k)return;e.preventDefault();
-  if(k==='wo')saveWo();
-  else if(k==='wt'){const kg=parseFloat(String($('#wtKg').value).replace(',','.')),d=$('#wtD').value;
+  if(k==='wt'){const kg=parseFloat(String($('#wtKg').value).replace(',','.')),d=$('#wtD').value;
     if(!(kg>=25&&kg<=300)){$('#wtMsg').textContent='Enter your weight in kg, e.g. 75.4';return}if(!/^\d{4}-\d{2}-\d{2}$/.test(d)){$('#wtMsg').textContent='Pick a date.';return}
     S.weights=S.weights||[];S.del=S.del||{};S.weights.filter(w=>w.d===d).forEach(w=>S.del[w.id]=Date.now());S.weights=S.weights.filter(w=>w.d!==d);
     S.weights.push({id:'w'+newId(),d,kg:Math.round(kg*10)/10,u:Date.now()});commit();toast('Weight saved')}
@@ -4094,7 +4125,7 @@ setInterval(()=>{if(document.visibilityState!=='visible')return;try{renderToday(
 setTimeout(checkUpdate,3000);
 
 $('#expDate').value=today();
-resetForm();$('#evDate').value=today();fillRem('');snapNow();renderAll();show();
+$('#evDate').value=today();fillRem('');if(S.liveWo)woOpen=S.liveWo.ex.length-1;snapNow();woIdle();renderAll();show();
 $('#evTime').addEventListener('input',()=>fillRem($('#evRem').value));
 // v5.13.5: moving the start keeps the event's length (end shifts by the same amount), like Google Calendar
 {const st=$('#evTime'),en=$('#evEnd'),m=v=>v?+v.slice(0,2)*60+ +v.slice(3,5):null,hm=x=>pad(Math.floor(x/60))+':'+pad(x%60);
