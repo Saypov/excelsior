@@ -887,7 +887,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
         <div class="grid2" style="margin-top:8px"><button class="btn" style="margin:0;background:var(--hot);border-color:var(--hot)" data-act="do-import">Replace</button><button class="ghost" data-act="cancel-import">Cancel</button></div>
       </div>
     </div>
-    <p class="small muted" style="margin:16px 0">Excelsior · v5.17.0 · Sarò il migliore</p>
+    <p class="small muted" style="margin:16px 0">Excelsior · v5.17.1 · Sarò il migliore</p>
   </div>
 </section>
 </main>
@@ -2242,7 +2242,7 @@ function renderTr(){const box=$('#trBox'),s=TR.step;if(!box)return;
     ${c(2)<n?`<h2 style="font-size:17px">Worth another look</h2><div class="t-text" style="position:static;max-height:none"><ol>${TR.rows.map((r,i)=>TR.mk[i]===2?'':`<li><span class="t-en">${esc(r[0])}</span>${r[1]?`<br><span class="t-m">${esc(r[1])}${spk(r[1],TR.sl)}</span>`:''}</li>`).join('')}</ol></div>`:'<p style="margin-top:14px">Every sentence right.</p>'}
     <button type="button" class="btn" data-act="tr-new">New text</button><button type="button" class="ghost" style="width:100%;margin-top:8px" data-act="tr-again">Same text again</button><button type="button" class="ghost" style="width:100%;margin-top:8px" data-act="tr-home">Back to Lingue</button></div>`;return}
   const chk=s==='check',ink=TR.m!=='type';
-  box.innerHTML=`${trLeaveRow(chk?'Compare and mark':'Write it in '+LN[TR.sl])}<p class="small muted">${chk?(ink?'Your pen is red now: correct your page, then mark each sentence. Other wordings can be right too.':'Mark each sentence. Other wordings can be right too.'):ink?'Write with your Apple Pencil; your finger scrolls. The page grows as you reach the bottom.':'Type your translation on the page.'}</p>
+  box.innerHTML=`${trLeaveRow(chk?'Compare and mark':'Write it in '+LN[TR.sl])}<p class="small muted">${chk?(ink?'Your pen is red now: correct your page, then mark each sentence. Other wordings can be right too.':'Mark each sentence. Other wordings can be right too.'):ink?'Write with your Apple Pencil; your finger scrolls. Double tap the paper with a finger to switch between pen and eraser.':'Type your translation on the page.'}</p>
   <div class="t-grid${ink?' t-ink':chk?' t-chk':''}"><div class="t-text" id="trText">${trText()}</div><div><div id="trBar" style="display:contents">${trBarHtml()}</div>${trPage()}</div></div>
   <button type="button" class="btn" data-act="${chk?'tr-done':'tr-check'}" id="trGoB" ${chk&&!trAll()?'disabled style="opacity:.5"':''}>${chk?'Finish':'Compare with the model'}</button>`;
   if(ink)trWire();else trFit()}
@@ -2282,6 +2282,12 @@ function trWire(){const cv=$('#trCv'),pg=$('#trPg');
   // iPadOS: stop the Pencil from scrolling the page, and ignore the palm while writing; a finger on its own still scrolls
   const guard=e=>{const pen=[...e.changedTouches].some(t=>t.touchType==='stylus');if((pen||trCur||Date.now()-trPenT<500)&&e.cancelable)e.preventDefault()};
   cv.addEventListener('touchstart',guard,{passive:false});cv.addEventListener('touchmove',guard,{passive:false});cv.addEventListener('contextmenu',e=>e.preventDefault());
+  // v5.17.1: double tap the paper with one finger = switch pen/eraser. The listeners are on the page only, so taps outside it do nothing. Palms (wide, slow, or while writing) don't count.
+  let t0=null,last=null;
+  cv.addEventListener('touchstart',e=>{const t=e.changedTouches[0];if(e.touches.length>1||t.touchType==='stylus'||trCur||Date.now()-trPenT<300||(t.radiusX||0)>32||(t.radiusY||0)>32){t0=last=null;return}t0={x:t.clientX,y:t.clientY,at:Date.now(),sy:scrollY}},{passive:true});
+  cv.addEventListener('touchend',e=>{const t=e.changedTouches[0],a=t0,n=Date.now();t0=null;if(!a||trCur||n-a.at>260||Math.hypot(t.clientX-a.x,t.clientY-a.y)>14||Math.abs(scrollY-a.sy)>4){last=null;return}
+    if(last&&n-last.at<420&&Math.hypot(a.x-last.x,a.y-last.y)<70){last=null;trTool=trTool==='er'?'pen':'er';trBar();toast(trTool==='er'?'Eraser':trC()?'Red pen':'Pen')}else last={x:a.x,y:a.y,at:n}},{passive:true});
+  cv.addEventListener('touchcancel',()=>{t0=last=null});
   trPaint();trRO=new ResizeObserver(()=>{const k=pg.clientWidth/1000+'px';if(pg.style.getPropertyValue('--u')!==k)trPaint()});trRO.observe(pg)}
 function trFinish(){const pts=[0,5,10];TR.xp=0;TR.mk.forEach(m=>{logRev(TR.sl);const t=today();S.revLog[t]=(S.revLog[t]||0)+1;foPts(pts[m]);TR.xp+=1+pts[m]/5});
   const sc=Math.round(TR.mk.reduce((a,m)=>a+pts[m],0)/TR.mk.length*10);
